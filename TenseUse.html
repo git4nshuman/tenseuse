@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TenseUse — Ultimate Toolkit</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0f;--bg2:#13131a;--bg3:#1e1e2e;--card:#1a1a2e;
+  --text:#f0f0ff;--text2:#a0a0c0;--text3:#5050a0;
+  --accent:#6c63ff;--accent2:#ff6584;--accent3:#43e97b;--accent4:#f7c948;
+  --border:rgba(108,99,255,0.25);
+  --glow:0 0 20px rgba(108,99,255,0.4);
+  --r:14px;
+}
+body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;min-height:100vh;overflow-x:hidden;transition:background 0.5s,color 0.5s}
+
+/* CANVAS BG */
+#bgCanvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* THEME SCREEN */
+#themeScreen{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0a0a0f;transition:opacity 0.8s,transform 0.8s}
+#themeScreen.hidden{opacity:0;pointer-events:none;transform:scale(1.05)}
+.theme-logo{font-family:'Orbitron',monospace;font-size:clamp(42px,8vw,80px);font-weight:900;letter-spacing:4px;margin-bottom:12px;background:linear-gradient(135deg,#6c63ff,#ff6584,#43e97b,#f7c948);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:logoAnim 3s ease infinite alternate}
+@keyframes logoAnim{from{filter:drop-shadow(0 0 10px #6c63ff)}to{filter:drop-shadow(0 0 30px #ff6584)}}
+.theme-sub{color:#a0a0c0;font-size:16px;margin-bottom:48px;letter-spacing:2px;text-transform:uppercase}
+.theme-question{font-size:20px;font-weight:500;margin-bottom:28px;color:#f0f0ff;text-align:center}
+.theme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;max-width:800px;width:90%;padding:0 16px}
+.theme-btn{border:1.5px solid rgba(255,255,255,0.1);border-radius:16px;padding:24px 16px;cursor:pointer;text-align:center;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;transition:all 0.3s;position:relative;overflow:hidden}
+.theme-btn::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity 0.3s}
+.theme-btn:hover{transform:translateY(-4px) scale(1.03);border-color:rgba(255,255,255,0.4)}
+.theme-btn:hover::before{opacity:1}
+.theme-btn .t-icon{font-size:36px;margin-bottom:10px;display:block}
+.theme-btn .t-name{display:block;font-size:15px;font-weight:700;margin-bottom:4px}
+.theme-btn .t-desc{display:block;font-size:11px;opacity:0.7}
+
+/* THEMES */
+body.galaxy{--bg:#05050f;--bg2:#0a0a1a;--bg3:#0f0f25;--card:#0d0d20;--accent:#7b68ff;--accent2:#ff79a8;--text2:#8080b0}
+body.neon{--bg:#020810;--bg2:#050d18;--bg3:#081220;--card:#060e1a;--accent:#00ffff;--accent2:#ff00aa;--accent3:#00ff88;--text2:#60a0c0}
+body.cyber{--bg:#0a0500;--bg2:#150a00;--bg3:#1a0f00;--card:#120800;--accent:#ff9500;--accent2:#ff0055;--accent3:#aaff00;--text2:#a07040}
+body.light{--bg:#f0f0ff;--bg2:#e8e8ff;--bg3:#dcdcff;--card:#ffffff;--text:#1a1a2e;--text2:#4a4a7a;--text3:#9090cc;--accent:#5c53ff;--accent2:#ff5070;--border:rgba(92,83,255,0.2)}
+body.forest{--bg:#050f05;--bg2:#0a180a;--bg3:#0f200f;--card:#0a150a;--accent:#44ff88;--accent2:#88ff44;--accent3:#ffcc00;--text2:#70a070}
+body.candy{--bg:#1a0520;--bg2:#250a2e;--bg3:#2e0f38;--card:#200828;--accent:#ff44ff;--accent2:#44ffcc;--accent3:#ffff44;--text2:#c070c0}
+
+/* MAIN APP */
+#app{position:relative;z-index:1;min-height:100vh}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(10,10,15,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 24px}
+body.light nav{background:rgba(240,240,255,0.85)}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.nav-logo{font-family:'Orbitron',monospace;font-size:20px;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;white-space:nowrap}
+.nav-search{flex:1;max-width:360px;position:relative}
+.nav-search input{width:100%;padding:9px 16px 9px 40px;background:var(--bg3);border:1px solid var(--border);border-radius:20px;color:var(--text);font-size:14px;outline:none;font-family:'Space Grotesk',sans-serif;transition:all 0.2s}
+.nav-search input:focus{border-color:var(--accent);box-shadow:var(--glow)}
+.nav-search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--text3)}
+.nav-right{display:flex;gap:8px;align-items:center}
+.nav-btn{padding:7px 14px;border-radius:20px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-size:12px;cursor:pointer;transition:all 0.2s;font-family:'Space Grotesk',sans-serif;font-weight:600;white-space:nowrap}
+.nav-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:var(--glow)}
+
+/* HERO */
+.hero{text-align:center;padding:60px 24px 40px;max-width:800px;margin:0 auto;animation:fadeUp 0.8s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.hero h1{font-family:'Orbitron',monospace;font-size:clamp(28px,5vw,52px);font-weight:900;line-height:1.1;margin-bottom:16px}
+.hero h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{color:var(--text2);font-size:17px;line-height:1.7;margin-bottom:32px}
+.hero-stats{display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
+.hero-stat{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:8px 20px;font-size:13px;color:var(--text2)}
+.hero-stat strong{color:var(--accent);font-size:16px;display:block;font-family:'Orbitron',monospace}
+
+/* TOOL GRID */
+.tools-section{max-width:1200px;margin:0 auto;padding:0 24px 80px}
+.section-title{font-family:'Orbitron',monospace;font-size:13px;letter-spacing:3px;color:var(--text3);text-transform:uppercase;margin-bottom:20px}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.tool-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:24px;cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden;animation:fadeUp 0.5s ease both}
+.tool-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--accent),var(--accent2));opacity:0;transition:opacity 0.3s;z-index:0}
+.tool-card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 20px 40px rgba(0,0,0,0.3),var(--glow)}
+.tool-card:hover::before{opacity:0.05}
+.tool-card *{position:relative;z-index:1}
+.tool-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;font-size:22px;transition:transform 0.3s}
+.tool-card:hover .tool-icon{transform:scale(1.15) rotate(5deg)}
+.tool-name{font-size:17px;font-weight:700;margin-bottom:6px}
+.tool-desc{font-size:13px;color:var(--text2);line-height:1.5}
+.tool-tag{display:inline-block;margin-top:10px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:0.5px}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);z-index:500;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:20px;width:100%;max-width:720px;max-height:90vh;overflow-y:auto;padding:32px;position:relative;transform:scale(0.9);transition:transform 0.3s;box-shadow:0 40px 80px rgba(0,0,0,0.5)}
+.modal-overlay.open .modal{transform:scale(1)}
+.modal-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:var(--bg3);cursor:pointer;color:var(--text2);font-size:18px;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+.modal-close:hover{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.modal-title{font-family:'Orbitron',monospace;font-size:22px;font-weight:900;margin-bottom:6px}
+.modal-sub{color:var(--text2);font-size:14px;margin-bottom:28px}
+
+/* INPUTS */
+.input{width:100%;padding:12px 16px;background:var(--bg3);border:1.5px solid var(--border);border-radius:10px;color:var(--text);font-size:15px;outline:none;transition:all 0.2s;font-family:'Space Grotesk',sans-serif;margin-bottom:12px}
+.input:focus{border-color:var(--accent);box-shadow:var(--glow)}
+textarea.input{resize:vertical;min-height:120px}
+.label{font-size:13px;color:var(--text2);font-weight:600;margin-bottom:6px;display:block}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{padding:12px 24px;border-radius:10px;border:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:14px;cursor:pointer;font-weight:700;font-family:'Space Grotesk',sans-serif;transition:all 0.25s;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(108,99,255,0.4)}
+.btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--text2)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);background:rgba(108,99,255,0.08)}
+.result-box{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:16px;margin-top:16px;font-size:15px;line-height:1.7;word-break:break-all}
+.result-big{font-family:'Orbitron',monospace;font-size:28px;font-weight:900;color:var(--accent);text-align:center;padding:20px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;margin-top:16px}
+select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236c63ff' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+
+/* 3D CANVAS */
+#diceCanvas,#coinCanvas{width:100%;height:220px;border-radius:10px;background:var(--bg3);border:1px solid var(--border);display:block;cursor:grab}
+
+/* PROGRESS BAR */
+.progress{height:8px;background:var(--bg3);border-radius:4px;overflow:hidden;margin:8px 0}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:4px;transition:width 0.5s}
+
+/* COLOR SWATCH */
+.swatch-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+.swatch{height:48px;border-radius:8px;cursor:pointer;border:2px solid transparent;transition:all 0.2s;position:relative}
+.swatch:hover{transform:scale(1.1);border-color:#fff}
+.swatch-info{font-size:11px;color:var(--text3);text-align:center;margin-top:4px}
+
+/* TYPING */
+.typing-area{width:100%;padding:16px;background:var(--bg3);border:1.5px solid var(--border);border-radius:10px;font-size:18px;font-family:'Space Grotesk',sans-serif;color:var(--text);outline:none;min-height:100px;line-height:1.7}
+.char-correct{color:var(--accent3)}
+.char-wrong{color:var(--accent2);text-decoration:underline}
+.char-current{border-bottom:2px solid var(--accent);animation:blink 0.8s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* STATS ROW */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;margin:16px 0}
+.stat-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center}
+.stat-val{font-family:'Orbitron',monospace;font-size:22px;font-weight:900;color:var(--accent)}
+.stat-lbl{font-size:11px;color:var(--text3);margin-top:4px;text-transform:uppercase;letter-spacing:0.5px}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+
+/* TOOLTIP */
+.tooltip{position:relative}
+.tooltip::after{content:attr(data-tip);position:absolute;bottom:110%;left:50%;transform:translateX(-50%);background:var(--bg3);border:1px solid var(--border);padding:6px 12px;border-radius:8px;font-size:12px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity 0.2s}
+.tooltip:hover::after{opacity:1}
+
+/* COPY BTN */
+.copy-btn{padding:8px 16px;border-radius:8px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-size:12px;cursor:pointer;font-family:'Space Grotesk',sans-serif;transition:all 0.2s;margin-left:8px}
+.copy-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.copy-btn.copied{background:var(--accent3);color:#000;border-color:var(--accent3)}
+
+/* RANGE */
+input[type=range]{width:100%;accent-color:var(--accent);height:4px;margin:8px 0}
+input[type=color]{width:48px;height:36px;border-radius:8px;border:1px solid var(--border);background:none;cursor:pointer;padding:2px}
+
+/* BADGE ANIMATIONS */
+@keyframes popIn{0%{transform:scale(0) rotate(-10deg)}70%{transform:scale(1.15) rotate(2deg)}100%{transform:scale(1) rotate(0)}}
+.pop-in{animation:popIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275)}
+
+/* PARTICLE */
+.particle{position:fixed;pointer-events:none;border-radius:50%;z-index:9999;animation:particleFly 1s ease forwards}
+@keyframes particleFly{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(0) translateY(-60px)}}
+
+/* RESPONSIVE */
+@media(max-width:600px){.row{grid-template-columns:1fr}.modal{padding:20px}.tools-grid{grid-template-columns:1fr}.nav-search{display:none}.hero{padding:40px 16px 24px}}
+</style>
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<!-- THEME PICKER -->
+<div id="themeScreen">
+  <div class="theme-logo">TenseUse</div>
+  <div class="theme-sub">The Ultimate Free Toolkit</div>
+  <div class="theme-question">Choose your vibe</div>
+  <div class="theme-grid" id="themeGrid">
+    <button class="theme-btn" onclick="setTheme('dark','#6c63ff')" style="background:linear-gradient(135deg,#1a1a2e,#16213e);color:#f0f0ff;border-color:#6c63ff33">
+      <span class="t-icon" style="background:radial-gradient(circle,#6c63ff,#1a1a2e);border-radius:50%;width:48px;height:48px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </span>
+      <span class="t-name">Dark Mode</span>
+      <span class="t-desc">Classic deep dark</span>
+    </button>
+    <button class="theme-btn" onclick="setTheme('galaxy','#7b68ff')" style="background:linear-gradient(135deg,#05050f,#0f0f25);color:#c0c0ff;border-color:#7b68ff33">
+      <span class="t-icon" style="background:radial-gradient(circle,#7b68ff 0%,#ff79a8 50%,#43e97b 100%);border-radius:50%;width:48px;height:48px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+      </span>
+      <span class="t-name">Galaxy</span>
+      <span class="t-desc">Deep space vibes</span>
+    </button>
+    <button class="theme-btn" onclick="setTheme('neon','#00ffff')" style="background:linear-gradient(135deg,#020810,#081220);color:#00ffff;border-color:#00ffff33">
+      <span class="t-icon" style="background:radial-gradient(circle,#00ffff,#ff00aa);border-radius:50%;width:48px;height:48px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      </span>
+      <span class="t-name">Neon</span>
+      <span class="t-desc">Electric glow</span>
+    </button>
+    <button class="theme-btn" onclick="setTheme('cyber','#ff9500')" style="background:linear-gradient(135deg,#0a0500,#1a0f00);color:#ff9500;border-color:#ff950033">
+      <span class="t-icon" style="background:radial-gradient(circle,#ff9500,#ff0055);border-radius:50%;width:48px;height:48px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </span>
+      <span class="t-name">Cyberpunk</span>
+      <span class="t-desc">Matrix orange</span>
+    </button>
+    <button class="theme-btn" onclick="setTheme('light','#5c53ff')" style="background:linear-gradient(135deg,#f0f0ff,#dcdcff);color:#1a1a2e;border-color:#5c53ff33">
+      <span class="t-icon" style="background:radial-gradient(circle,#f7c948,#ff9500);border-radius:50%;width:48px;height:48px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </span>
+      <span class="t-name">Light</span>
+      <span class="t-desc">Clean & bright</span>
+    </button>
+    <button class="theme-btn" onclick="setTheme('forest','#44ff88')" style="background:linear-gradient(135deg,#050f05,#0f200f);color:#44ff88;border-color:#44ff8833">
+      <span class="t-icon" style="background:radial-gradient(circle,#44ff88,#008833);border-radius:50%;width:48px;height:48px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M17 8C8 10 5.9 16.17 3.82 22M9.1 9.1c-1.07 1.26-1.56 2.68-1.1 4.1M10 22V17M7 22v-3.5"/></svg>
+      </span>
+      <span class="t-name">Forest</span>
+      <span class="t-desc">Nature green</span>
+    </button>
+    <button class="theme-btn" onclick="setTheme('candy','#ff44ff')" style="background:linear-gradient(135deg,#1a0520,#2e0f38);color:#ff44ff;border-color:#ff44ff33">
+      <span class="t-icon" style="background:radial-gradient(circle,#ff44ff,#44ffcc);border-radius:50%;width:48px;height:48px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4c0 4-4 6-4 6s-4-2-4-6a4 4 0 0 1 4-4z"/><path d="M12 22c0 0-8-4-8-11 0-2 1-4 3-5"/><path d="M12 22c0 0 8-4 8-11 0-2-1-4-3-5"/></svg>
+      </span>
+      <span class="t-name">Candy</span>
+      <span class="t-desc">Sweet & wild</span>
+    </button>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" style="display:none">
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-logo">TenseUse</div>
+      <div class="nav-search">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="text" placeholder="Search tools..." id="searchInput" oninput="filterTools(this.value)">
+      </div>
+      <div class="nav-right">
+        <button class="nav-btn" onclick="document.getElementById('themeScreen').classList.remove('hidden');document.getElementById('app').style.display='none'">Theme</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1>Every tool you need<br><span>Zero BS. Zero Login. Free Forever.</span></h1>
+    <p>13 powerful tools in one place. No ads, no tracking, no signup required.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>13</strong>Tools</div>
+      <div class="hero-stat"><strong>100%</strong>Free</div>
+      <div class="hero-stat"><strong>0</strong>Login needed</div>
+      <div class="hero-stat"><strong>Works</strong>Offline</div>
+    </div>
+  </div>
+
+  <div class="tools-section">
+    <div class="section-title">All Tools</div>
+    <div class="tools-grid" id="toolsGrid"></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModalDirect()">&#x2715;</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+// ── BACKGROUND CANVAS ──
+const bgCanvas = document.getElementById('bgCanvas');
+const ctx = bgCanvas.getContext('2d');
+let particles = [], W, H, currentTheme = 'dark';
+function resizeCanvas(){W=bgCanvas.width=window.innerWidth;H=bgCanvas.height=window.innerHeight}
+resizeCanvas();
+window.addEventListener('resize',resizeCanvas);
+for(let i=0;i<120;i++) particles.push({x:Math.random()*5000,y:Math.random()*5000,r:Math.random()*1.5+0.3,vx:(Math.random()-0.5)*0.3,vy:(Math.random()-0.5)*0.3,a:Math.random()});
+function drawBg(){
+  ctx.clearRect(0,0,W,H);
+  const colors={'dark':'#6c63ff','galaxy':'#7b68ff','neon':'#00ffff','cyber':'#ff9500','light':'#5c53ff','forest':'#44ff88','candy':'#ff44ff'};
+  const c = colors[currentTheme]||'#6c63ff';
+  particles.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;p.a+=0.005;
+    if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=c+(Math.floor((0.4+0.3*Math.sin(p.a))*255).toString(16).padStart(2,'0'));
+    ctx.fill();
+  });
+  // Draw connections
+  for(let i=0;i<particles.length;i++){
+    for(let j=i+1;j<particles.length;j++){
+      const dx=particles[i].x-particles[j].x, dy=particles[i].y-particles[j].y;
+      const dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<100){ctx.beginPath();ctx.moveTo(particles[i].x,particles[i].y);ctx.lineTo(particles[j].x,particles[j].y);ctx.strokeStyle=c+Math.floor((1-dist/100)*40).toString(16).padStart(2,'0');ctx.lineWidth=0.5;ctx.stroke()}
+    }
+  }
+  requestAnimationFrame(drawBg);
+}
+drawBg();
+
+// ── THEME ──
+function setTheme(t, accent){
+  currentTheme=t;
+  document.body.className=t==='dark'?'':t;
+  document.getElementById('themeScreen').classList.add('hidden');
+  const app = document.getElementById('app');
+  app.style.display='block';
+  app.style.animation='fadeUp 0.8s ease';
+}
+
+// ── TOOLS DATA ──
+const tools = [
+  {id:'password',name:'PasswordDNA',desc:'Generate strong memorable passwords from your personal patterns',cat:'Security',catColor:'#6c63ff',icon:'lock'},
+  {id:'tabs',name:'Tab Graveyard',desc:'Paste your chaos of open tabs — we organize and summarize them',cat:'Productivity',catColor:'#43e97b',icon:'tabs'},
+  {id:'split',name:'PriceSplit',desc:'Split bills and expenses between friends with WhatsApp sharing',cat:'Finance',catColor:'#f7c948',icon:'split'},
+  {id:'offline',name:'OfflineBox',desc:'Things to do when you have no internet — categorized by time',cat:'Utility',catColor:'#ff6584',icon:'offline'},
+  {id:'converter',name:'Unit Converter',desc:'Convert anything — length, weight, temperature, currency and more',cat:'Utility',catColor:'#00c6ff',icon:'convert'},
+  {id:'color',name:'Color Palette',desc:'Pick colors, generate palettes, copy HEX/RGB/HSL codes instantly',cat:'Design',catColor:'#ff6584',icon:'color'},
+  {id:'markdown',name:'Markdown Editor',desc:'Write and preview Markdown with live rendering side by side',cat:'Writing',catColor:'#6c63ff',icon:'md'},
+  {id:'words',name:'Word Counter',desc:'Count words, characters, sentences and estimate reading time',cat:'Writing',catColor:'#43e97b',icon:'words'},
+  {id:'age',name:'Age Calculator',desc:'Find your exact age, days you have lived and next birthday countdown',cat:'Utility',catColor:'#f7c948',icon:'age'},
+  {id:'url',name:'URL Shortener',desc:'Create short memorable links locally — no server, no tracking',cat:'Utility',catColor:'#00c6ff',icon:'url'},
+  {id:'typing',name:'Typing Speed',desc:'Test your WPM and accuracy with real-time animated feedback',cat:'Fun',catColor:'#ff6584',icon:'typing'},
+  {id:'picker',name:'Name Picker',desc:'Randomly pick names or split into teams — with confetti animations',cat:'Fun',catColor:'#6c63ff',icon:'picker'},
+  {id:'dice',name:'Coin & Dice',desc:'Flip a 3D coin or roll 3D dice with physics animations',cat:'Fun',catColor:'#43e97b',icon:'dice'},
+  {id:'bmi',name:'BMI Calculator',desc:'Calculate BMI with visual health range indicator',cat:'Health',catColor:'#ff9500',icon:'bmi'},
+  {id:'emi',name:'Loan EMI Calc',desc:'Calculate monthly EMI, total interest and payment breakdown',cat:'Finance',catColor:'#f7c948',icon:'emi'},
+];
+
+const iconSVGs = {
+  lock:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+  tabs:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>`,
+  split:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M16 3h5v5M8 3H3v5M3 16v5h5M16 21h5v-5"/><path d="M21 3 3 21"/></svg>`,
+  offline:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M1 6s4-2 11-2 11 2 11 2M1 10s4-2 11-2 11 2 11 2"/><path d="M22 16c-4-2-14-2-20 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg>`,
+  convert:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/></svg>`,
+  color:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><circle cx="12" cy="12" r="10"/><path d="M12 2a7 7 0 0 1 7 7c0 3.87-3.13 7-7 7a7 7 0 0 1 0-14"/></svg>`,
+  md:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 17V7l5 5 5-5v10M3 12h18" stroke-dasharray="0"/></svg>`,
+  words:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M4 7h16M4 12h10M4 17h7"/></svg>`,
+  age:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>`,
+  url:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`,
+  typing:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M6 16h12"/></svg>`,
+  picker:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12l4-4 4 4"/></svg>`,
+  dice:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><rect x="2" y="10" width="12" height="12" rx="2"/><path d="M6 10V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-4"/><circle cx="7" cy="15" r="1" fill="currentColor"/><circle cx="11" cy="15" r="1" fill="currentColor"/><circle cx="9" cy="18" r="1" fill="currentColor"/></svg>`,
+  bmi:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>`,
+  emi:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`,
+};
+
+const catColors = {'Security':'rgba(108,99,255,0.15)','Productivity':'rgba(67,233,123,0.15)','Finance':'rgba(247,201,72,0.15)','Utility':'rgba(0,198,255,0.15)','Design':'rgba(255,101,132,0.15)','Writing':'rgba(108,99,255,0.15)','Fun':'rgba(255,101,132,0.15)','Health':'rgba(255,149,0,0.15)'};
+const catTextColors = {'Security':'#6c63ff','Productivity':'#43e97b','Finance':'#f7c948','Utility':'#00c6ff','Design':'#ff6584','Writing':'#9988ff','Fun':'#ff6584','Health':'#ff9500'};
+
+function renderTools(list){
+  const g = document.getElementById('toolsGrid');
+  g.innerHTML = list.map((t,i)=>`
+    <div class="tool-card" style="animation-delay:${i*0.05}s" onclick="openTool('${t.id}')">
+      <div class="tool-icon" style="background:${catColors[t.cat]||'rgba(108,99,255,0.15)'};color:${catTextColors[t.cat]||'#6c63ff'}">${iconSVGs[t.icon]||''}</div>
+      <div class="tool-name">${t.name}</div>
+      <div class="tool-desc">${t.desc}</div>
+      <span class="tool-tag" style="background:${catColors[t.cat]||'rgba(108,99,255,0.15)'};color:${catTextColors[t.cat]||'#6c63ff'}">${t.cat}</span>
+    </div>
+  `).join('');
+}
+renderTools(tools);
+
+function filterTools(q){
+  const filtered = tools.filter(t=>t.name.toLowerCase().includes(q.toLowerCase())||t.desc.toLowerCase().includes(q.toLowerCase())||t.cat.toLowerCase().includes(q.toLowerCase()));
+  renderTools(filtered);
+}
+
+// ── MODAL ──
+function openTool(id){
+  const overlay = document.getElementById('modalOverlay');
+  const content = document.getElementById('modalContent');
+  content.innerHTML = getToolHTML(id);
+  overlay.classList.add('open');
+  initTool(id);
+}
+function closeModal(e){if(e.target===document.getElementById('modalOverlay'))closeModalDirect()}
+function closeModalDirect(){document.getElementById('modalOverlay').classList.remove('open')}
+
+function copyToClipboard(text, btn){
+  navigator.clipboard.writeText(text).then(()=>{
+    const b = document.getElementById(btn);
+    if(b){b.textContent='Copied!';b.classList.add('copied');setTimeout(()=>{b.textContent='Copy';b.classList.remove('copied')},2000)}
+  });
+}
+function spawnParticles(x,y,color){
+  for(let i=0;i<12;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    p.style.cssText=`left:${x}px;top:${y}px;width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;background:${color};transform:translate(${(Math.random()-0.5)*100}px,${(Math.random()-0.5)*100}px)`;
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),1000);
+  }
+}
+
+// ── TOOL HTML ──
+function getToolHTML(id){
+  const tools_html = {
+    password:`
+      <div class="modal-title">PasswordDNA</div>
+      <div class="modal-sub">Generate strong passwords from your personal patterns</div>
+      <label class="label">Your name or word (base)</label>
+      <input class="input" id="pw-base" placeholder="e.g. Alex, Tiger...">
+      <label class="label">Favorite number</label>
+      <input class="input" id="pw-num" placeholder="e.g. 42" type="number">
+      <label class="label">Special character preference</label>
+      <select class="input" id="pw-sym"><option>@</option><option>#</option><option>!</option><option>$</option><option>%</option><option>&</option></select>
+      <label class="label">Password strength</label>
+      <input type="range" min="8" max="32" value="16" id="pw-len" oninput="genPassword()">
+      <div style="font-size:12px;color:var(--text3);margin-bottom:12px" id="pw-len-label">Length: 16</div>
+      <button class="btn" onclick="genPassword()">Generate DNA Password</button>
+      <div id="pw-result" style="display:none">
+        <div class="result-box" id="pw-out" style="font-family:monospace;font-size:18px;letter-spacing:2px"></div>
+        <div class="progress" style="margin-top:12px"><div class="progress-fill" id="pw-strength" style="width:0%"></div></div>
+        <div style="font-size:13px;color:var(--text3);margin:6px 0 12px" id="pw-strength-label"></div>
+        <button class="copy-btn" id="pw-copy" onclick="copyToClipboard(document.getElementById('pw-out').textContent,'pw-copy')">Copy</button>
+      </div>`,
+    tabs:`
+      <div class="modal-title">Tab Graveyard</div>
+      <div class="modal-sub">Paste all your open tab titles/URLs — we'll organize them</div>
+      <label class="label">Paste your tabs (one per line — titles or URLs)</label>
+      <textarea class="input" id="tabs-input" rows="8" placeholder="How to make pasta&#10;YouTube - lofi music&#10;Stack Overflow - undefined error&#10;Amazon cart&#10;Instagram&#10;..."></textarea>
+      <button class="btn" onclick="organizeTabs()">Organize My Tabs</button>
+      <div id="tabs-result"></div>`,
+    split:`
+      <div class="modal-title">PriceSplit</div>
+      <div class="modal-sub">Split bills fairly among friends</div>
+      <div class="row">
+        <div><label class="label">Total Bill (₹)</label><input class="input" id="split-total" type="number" placeholder="2500" oninput="calcSplit()"></div>
+        <div><label class="label">Number of People</label><input class="input" id="split-people" type="number" placeholder="4" min="1" oninput="calcSplit()"></div>
+      </div>
+      <div class="row">
+        <div><label class="label">Tax (%)</label><input class="input" id="split-tax" type="number" placeholder="18" oninput="calcSplit()"></div>
+        <div><label class="label">Tip (%)</label><input class="input" id="split-tip" type="number" placeholder="10" oninput="calcSplit()"></div>
+      </div>
+      <div id="split-result"></div>`,
+    offline:`
+      <div class="modal-title">OfflineBox</div>
+      <div class="modal-sub">No internet? Here's what you can do right now</div>
+      <label class="label">How long will you be offline?</label>
+      <select class="input" id="offline-time" onchange="showOfflineActivities()">
+        <option value="">Select time...</option>
+        <option value="15">15 minutes</option>
+        <option value="60">1 hour</option>
+        <option value="180">3 hours</option>
+        <option value="480">Half a day</option>
+        <option value="1440">Full day</option>
+      </select>
+      <label class="label">What mood are you in?</label>
+      <select class="input" id="offline-mood" onchange="showOfflineActivities()">
+        <option value="">Select mood...</option>
+        <option value="productive">Productive</option>
+        <option value="relaxed">Relaxed</option>
+        <option value="social">Social</option>
+        <option value="creative">Creative</option>
+        <option value="bored">Bored</option>
+      </select>
+      <div id="offline-result"></div>`,
+    converter:`
+      <div class="modal-title">Unit Converter</div>
+      <div class="modal-sub">Convert anything instantly</div>
+      <select class="input" id="conv-type" onchange="convUpdate()">
+        <option value="length">Length</option>
+        <option value="weight">Weight</option>
+        <option value="temp">Temperature</option>
+        <option value="area">Area</option>
+        <option value="speed">Speed</option>
+        <option value="data">Data</option>
+      </select>
+      <div class="row">
+        <div>
+          <label class="label" id="conv-from-label">From</label>
+          <select class="input" id="conv-from" onchange="convCalc()"></select>
+          <input class="input" id="conv-val" type="number" placeholder="Enter value" oninput="convCalc()">
+        </div>
+        <div>
+          <label class="label" id="conv-to-label">To</label>
+          <select class="input" id="conv-to" onchange="convCalc()"></select>
+          <div class="result-big" id="conv-result">—</div>
+        </div>
+      </div>`,
+    color:`
+      <div class="modal-title">Color Palette</div>
+      <div class="modal-sub">Pick, generate, and copy color codes</div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+        <input type="color" id="color-pick" value="#6c63ff" oninput="updateColor()">
+        <input class="input" id="color-hex" value="#6c63ff" placeholder="#hex" style="margin:0;flex:1" oninput="hexToColor()">
+        <button class="btn" onclick="randomColor()">Random</button>
+      </div>
+      <div id="color-preview" style="height:80px;border-radius:10px;background:#6c63ff;transition:background 0.3s;margin-bottom:16px"></div>
+      <div id="color-codes"></div>
+      <div style="margin-top:20px">
+        <div class="label" style="margin-bottom:12px">Generated Palettes</div>
+        <div class="swatch-grid" id="palette-grid"></div>
+      </div>`,
+    markdown:`
+      <div class="modal-title">Markdown Editor</div>
+      <div class="modal-sub">Write markdown, see it rendered live</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;min-height:300px">
+        <div>
+          <div class="label" style="margin-bottom:8px">Markdown</div>
+          <textarea class="input" id="md-input" style="height:280px;font-family:monospace;font-size:13px" oninput="renderMD()" placeholder="# Hello World&#10;&#10;Write **bold**, *italic*, and more...&#10;&#10;- Item 1&#10;- Item 2&#10;&#10;[Link](https://example.com)"></textarea>
+        </div>
+        <div>
+          <div class="label" style="margin-bottom:8px">Preview</div>
+          <div id="md-preview" style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:16px;min-height:280px;font-size:14px;line-height:1.7;overflow-y:auto;color:var(--text)"></div>
+        </div>
+      </div>`,
+    words:`
+      <div class="modal-title">Word Counter</div>
+      <div class="modal-sub">Count words, characters, and reading time</div>
+      <textarea class="input" id="wc-input" rows="8" placeholder="Paste or type your text here..." oninput="countWords()"></textarea>
+      <div class="stats-row" id="wc-stats">
+        <div class="stat-card"><div class="stat-val" id="wc-words">0</div><div class="stat-lbl">Words</div></div>
+        <div class="stat-card"><div class="stat-val" id="wc-chars">0</div><div class="stat-lbl">Chars</div></div>
+        <div class="stat-card"><div class="stat-val" id="wc-sentences">0</div><div class="stat-lbl">Sentences</div></div>
+        <div class="stat-card"><div class="stat-val" id="wc-read">0m</div><div class="stat-lbl">Read Time</div></div>
+      </div>`,
+    age:`
+      <div class="modal-title">Age Calculator</div>
+      <div class="modal-sub">Your exact age, days lived and next birthday</div>
+      <label class="label">Your Date of Birth</label>
+      <input class="input" type="date" id="age-dob" onchange="calcAge()">
+      <div id="age-result"></div>`,
+    url:`
+      <div class="modal-title">URL Shortener</div>
+      <div class="modal-sub">Create short local links — no server, no tracking</div>
+      <label class="label">Long URL</label>
+      <input class="input" id="url-long" placeholder="https://very-long-website-url.com/with/lots/of/params">
+      <label class="label">Custom short name (optional)</label>
+      <input class="input" id="url-custom" placeholder="my-link">
+      <button class="btn" onclick="shortenURL()">Shorten URL</button>
+      <div id="url-result"></div>
+      <div id="url-list" style="margin-top:20px"></div>`,
+    typing:`
+      <div class="modal-title">Typing Speed Test</div>
+      <div class="modal-sub">Test your WPM and accuracy</div>
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-val" id="t-wpm">0</div><div class="stat-lbl">WPM</div></div>
+        <div class="stat-card"><div class="stat-val" id="t-acc">100%</div><div class="stat-lbl">Accuracy</div></div>
+        <div class="stat-card"><div class="stat-val" id="t-time">60</div><div class="stat-lbl">Seconds</div></div>
+      </div>
+      <div id="t-text" style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:16px;font-size:18px;line-height:2;margin:16px 0;letter-spacing:0.5px;min-height:80px"></div>
+      <input class="input" id="t-input" placeholder="Start typing here..." oninput="checkTyping()" autocomplete="off" autocorrect="off" spellcheck="false" style="font-size:16px">
+      <div style="display:flex;gap:12px;margin-top:12px">
+        <button class="btn" onclick="startTypingTest()">New Test</button>
+        <button class="btn btn-outline" onclick="resetTyping()">Reset</button>
+      </div>`,
+    picker:`
+      <div class="modal-title">Random Name Picker</div>
+      <div class="modal-sub">Pick a random name or split into teams</div>
+      <label class="label">Enter names (one per line)</label>
+      <textarea class="input" id="picker-names" rows="6" placeholder="Alice&#10;Bob&#10;Charlie&#10;Diana&#10;Eve"></textarea>
+      <div class="row" style="margin-bottom:12px">
+        <div><label class="label">Number of Teams</label><input class="input" id="picker-teams" type="number" value="1" min="1"></div>
+        <div style="display:flex;align-items:flex-end"><button class="btn" style="width:100%" onclick="pickRandom()">Pick!</button></div>
+      </div>
+      <div id="picker-result"></div>`,
+    dice:`
+      <div class="modal-title">Coin & Dice 3D</div>
+      <div class="modal-sub">Flip a coin or roll dice with 3D physics</div>
+      <div style="display:flex;gap:12px;margin-bottom:16px">
+        <button class="btn" id="coin-btn" onclick="flipCoin()">Flip Coin</button>
+        <button class="btn btn-outline" id="dice-btn" onclick="rollDice()">Roll Dice</button>
+        <select class="input" id="dice-count" style="margin:0;width:100px"><option>1</option><option>2</option><option selected>1</option><option>6</option></select>
+      </div>
+      <canvas id="diceCanvas" height="220"></canvas>
+      <div class="result-big" id="dice-result" style="display:none"></div>`,
+    bmi:`
+      <div class="modal-title">BMI Calculator</div>
+      <div class="modal-sub">Calculate your Body Mass Index</div>
+      <div class="row">
+        <div><label class="label">Weight (kg)</label><input class="input" id="bmi-w" type="number" placeholder="70" oninput="calcBMI()"></div>
+        <div><label class="label">Height (cm)</label><input class="input" id="bmi-h" type="number" placeholder="175" oninput="calcBMI()"></div>
+      </div>
+      <div id="bmi-result"></div>`,
+    emi:`
+      <div class="modal-title">Loan EMI Calculator</div>
+      <div class="modal-sub">Calculate monthly EMI and total interest</div>
+      <div class="row">
+        <div><label class="label">Loan Amount (₹)</label><input class="input" id="emi-amt" type="number" placeholder="500000" oninput="calcEMI()"></div>
+        <div><label class="label">Interest Rate (% per year)</label><input class="input" id="emi-rate" type="number" placeholder="8.5" step="0.1" oninput="calcEMI()"></div>
+      </div>
+      <label class="label">Loan Tenure (months)</label>
+      <input type="range" min="6" max="360" value="60" id="emi-tenure" oninput="calcEMI()">
+      <div style="font-size:13px;color:var(--text3);margin-bottom:16px" id="emi-tenure-label">Tenure: 60 months (5 years)</div>
+      <div id="emi-result"></div>`,
+  };
+  return tools_html[id] || '<div>Tool not found</div>';
+}
+
+// ── TOOL LOGIC ──
+function initTool(id){
+  if(id==='converter') convUpdate();
+  if(id==='color'){updateColor();genPalette();}
+  if(id==='typing') startTypingTest();
+  if(id==='dice') initDiceCanvas();
+  if(id==='split') calcSplit();
+}
+
+// PASSWORD
+function genPassword(){
+  const base = document.getElementById('pw-base').value || 'User';
+  const num = document.getElementById('pw-num').value || '42';
+  const sym = document.getElementById('pw-sym').value;
+  const len = parseInt(document.getElementById('pw-len').value);
+  document.getElementById('pw-len-label').textContent = `Length: ${len}`;
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+  let pwd = base.slice(0,3).charAt(0).toUpperCase() + base.slice(1,3) + sym + num;
+  while(pwd.length < len) pwd += chars[Math.floor(Math.random()*chars.length)];
+  pwd = pwd.slice(0,len).split('').sort(()=>Math.random()-0.5).join('');
+  document.getElementById('pw-out').textContent = pwd;
+  document.getElementById('pw-result').style.display = 'block';
+  const strength = Math.min(100, (len/32)*100);
+  document.getElementById('pw-strength').style.width = strength+'%';
+  document.getElementById('pw-strength-label').textContent = strength > 75 ? 'Very Strong' : strength > 50 ? 'Strong' : 'Medium';
+}
+
+// TABS
+function organizeTabs(){
+  const lines = document.getElementById('tabs-input').value.trim().split('\n').filter(l=>l.trim());
+  if(!lines.length) return;
+  const cats = {Social:[],Work:[],Entertainment:[],Shopping:[],Tech:[],Learning:[],Other:[]};
+  lines.forEach(l=>{
+    const lo = l.toLowerCase();
+    if(/instagram|twitter|facebook|whatsapp|reddit|discord/.test(lo)) cats.Social.push(l);
+    else if(/docs|sheets|slack|notion|mail|gmail|drive|meet|zoom|office/.test(lo)) cats.Work.push(l);
+    else if(/youtube|netflix|spotify|music|video|movie|twitch/.test(lo)) cats.Entertainment.push(l);
+    else if(/amazon|flipkart|cart|buy|shop|myntra/.test(lo)) cats.Shopping.push(l);
+    else if(/github|stackoverflow|npm|docs|api|code|dev/.test(lo)) cats.Tech.push(l);
+    else if(/course|learn|tutorial|wiki|article|medium|blog/.test(lo)) cats.Learning.push(l);
+    else cats.Other.push(l);
+  });
+  let html = '<div style="margin-top:16px">';
+  Object.entries(cats).forEach(([cat,items])=>{
+    if(!items.length) return;
+    html += `<div style="margin-bottom:16px"><div style="font-weight:700;margin-bottom:8px;color:var(--accent)">${cat} (${items.length})</div>`;
+    items.forEach(item=>`<div style="padding:8px 12px;background:var(--bg3);border-radius:8px;margin-bottom:4px;font-size:13px">${item}</div>`).forEach(d=>html+=d);
+    html += `<button class="btn btn-outline" style="font-size:12px;padding:6px 12px;margin-top:6px" onclick="this.previousElementSibling;alert('Tip: Close all ${cat} tabs and bookmark this list!')">Close all ${cat} tabs</button></div>`;
+  });
+  html += `<div style="margin-top:16px;padding:12px;background:rgba(67,233,123,0.1);border-radius:8px;font-size:13px;color:var(--accent3)">Organized ${lines.length} tabs into ${Object.values(cats).filter(v=>v.length).length} categories!</div></div>`;
+  document.getElementById('tabs-result').innerHTML = html;
+}
+
+// SPLIT
+function calcSplit(){
+  const total = parseFloat(document.getElementById('split-total')?.value)||0;
+  const people = parseInt(document.getElementById('split-people')?.value)||1;
+  const tax = parseFloat(document.getElementById('split-tax')?.value)||0;
+  const tip = parseFloat(document.getElementById('split-tip')?.value)||0;
+  if(!total) return;
+  const withTax = total * (1 + tax/100);
+  const withTip = withTax * (1 + tip/100);
+  const perPerson = withTip / people;
+  document.getElementById('split-result').innerHTML = `
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-val">₹${total.toFixed(0)}</div><div class="stat-lbl">Bill</div></div>
+      <div class="stat-card"><div class="stat-val">₹${(withTax-total).toFixed(0)}</div><div class="stat-lbl">Tax</div></div>
+      <div class="stat-card"><div class="stat-val">₹${(withTip-withTax).toFixed(0)}</div><div class="stat-lbl">Tip</div></div>
+      <div class="stat-card"><div class="stat-val" style="color:var(--accent3)">₹${perPerson.toFixed(0)}</div><div class="stat-lbl">Per Person</div></div>
+    </div>
+    <div class="result-big">₹${perPerson.toFixed(2)} each</div>
+    <button class="btn btn-outline" style="margin-top:12px;width:100%" onclick="alert('Share this: Split ₹${total} among ${people} people = ₹${perPerson.toFixed(0)} each (incl. ${tax}% tax + ${tip}% tip)')">Share via WhatsApp</button>`;
+}
+
+// OFFLINE
+function showOfflineActivities(){
+  const time = document.getElementById('offline-time').value;
+  const mood = document.getElementById('offline-mood').value;
+  if(!time||!mood) return;
+  const acts = {
+    productive:{15:['Make a to-do list for the week','Clear your desk/room','Stretch for 15 min','Write 3 goals'],60:['Read 20 pages of a book','Plan your week on paper','Learn origami basics','Do a full workout'],180:['Deep clean your space','Start a journal','Learn to cook a new recipe','Sketch a project idea'],480:['Build something with your hands','Read an entire book','Write short stories','Learn a new skill offline'],1440:['Complete a DIY project','Read 2-3 books','Build a habit tracker on paper','Do a digital detox reflection']},
+    relaxed:{15:['Make a cup of tea','Stare out the window intentionally','Pet an animal','Doodle freely'],60:['Take a long bath/shower','Do gentle yoga','Listen to music with eyes closed','Write in a journal'],180:['Watch clouds','Take a slow walk','Nap guilt-free','Write letters to friends (send later)'],480:['Spend time in nature','Cook a leisurely meal','Do absolutely nothing','Meditate'],1440:['Camping or hiking','Full day of reading','Disconnected day trip','Art therapy day']},
+    social:{15:['Call a family member','Text an old friend','Write a thank-you note'],60:['Have a board game session','Cook together with family','Have a real conversation with no phones'],180:['Organize a neighborhood activity','Host a potluck','Visit someone you haven't seen in a while'],480:['Plan a trip together on paper','Have a family movie marathon','Teach each other skills'],1440:['Go on a group trip','Host an offline day with friends','Volunteer together']},
+    creative:{15:['Sketch whatever comes to mind','Write a haiku','Hum and record a melody'],60:['Write a short story','Draw a comic strip','Build something with paper'],180:['Write a short film script','Paint or watercolor','Compose a song'],480:['Start a creative project','Build a scrapbook','Write a full chapter'],1440:['Create a zine','Build a diorama','Write an entire short story']},
+    bored:{15:['Spin a pen 100 times','Count how many things in the room are blue','Try to remember every teacher's name'],60:['Memorize a poem','Learn to shuffle cards properly','Beat your own record for push-ups'],180:['Learn to solve a Rubik's cube','Write a fake Wikipedia article','Invent a board game'],480:['Build a blanket fort','Cook something you've never tried','Write your autobiography'],1440:['30 offline challenges in a day','Build something out of junk','Plan your dream trip on paper']}
+  };
+  const list = acts[mood]?.[time] || ['Go for a walk','Read a book','Journal your thoughts'];
+  document.getElementById('offline-result').innerHTML = `
+    <div style="margin-top:16px">
+      <div style="font-weight:700;margin-bottom:12px;color:var(--accent)">Activities for ${time} min offline (${mood} mood):</div>
+      ${list.map((a,i)=>`<div style="padding:12px 16px;background:var(--bg3);border-radius:8px;margin-bottom:8px;font-size:14px;display:flex;align-items:center;gap:12px;animation:fadeUp 0.3s ease ${i*0.1}s both"><span style="width:28px;height:28px;border-radius:50%;background:rgba(108,99,255,0.2);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0">${i+1}</span>${a}</div>`).join('')}
+    </div>`;
+}
+
+// CONVERTER
+const convUnits = {
+  length:{units:['Meter','Kilometer','Mile','Foot','Inch','Centimeter','Yard'],factors:[1,1000,1609.34,0.3048,0.0254,0.01,0.9144]},
+  weight:{units:['Kilogram','Gram','Pound','Ounce','Ton'],factors:[1,0.001,0.453592,0.0283495,1000]},
+  temp:{units:['Celsius','Fahrenheit','Kelvin'],factors:null},
+  area:{units:['Square Meter','Square Kilometer','Square Mile','Acre','Hectare'],factors:[1,1e6,2589988.11,4046.86,10000]},
+  speed:{units:['m/s','km/h','mph','knot'],factors:[1,0.277778,0.44704,0.514444]},
+  data:{units:['Byte','Kilobyte','Megabyte','Gigabyte','Terabyte'],factors:[1,1024,1048576,1073741824,1099511627776]},
+};
+function convUpdate(){
+  const t = document.getElementById('conv-type')?.value;
+  if(!t) return;
+  const u = convUnits[t].units;
+  ['conv-from','conv-to'].forEach((id,i)=>{
+    const s = document.getElementById(id);
+    if(!s) return;
+    s.innerHTML = u.map((u2,j)=>`<option value="${j}">${u2}</option>`).join('');
+    s.value = i===1?1:0;
+  });
+  convCalc();
+}
+function convCalc(){
+  const type = document.getElementById('conv-type')?.value;
+  const val = parseFloat(document.getElementById('conv-val')?.value)||0;
+  const fi = parseInt(document.getElementById('conv-from')?.value)||0;
+  const ti = parseInt(document.getElementById('conv-to')?.value)||0;
+  const el = document.getElementById('conv-result');
+  if(!el) return;
+  if(type==='temp'){
+    const units=['C','F','K'];let res;
+    const f=units[fi],t2=units[ti];
+    if(f===t2)res=val;
+    else if(f==='C'&&t2==='F')res=val*9/5+32;
+    else if(f==='C'&&t2==='K')res=val+273.15;
+    else if(f==='F'&&t2==='C')res=(val-32)*5/9;
+    else if(f==='F'&&t2==='K')res=(val-32)*5/9+273.15;
+    else if(f==='K'&&t2==='C')res=val-273.15;
+    else res=(val-273.15)*9/5+32;
+    el.textContent = res.toFixed(4);
+  } else {
+    const factors = convUnits[type].factors;
+    const inBase = val * factors[fi];
+    el.textContent = (inBase / factors[ti]).toFixed(6).replace(/\.?0+$/, '');
+  }
+}
+
+// COLOR
+function updateColor(){
+  const hex = document.getElementById('color-pick')?.value;
+  if(!hex) return;
+  document.getElementById('color-hex').value = hex;
+  document.getElementById('color-preview').style.background = hex;
+  const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+  const h=rgbToHsl(r,g,b);
+  document.getElementById('color-codes').innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      ${[['HEX',hex],['RGB',`rgb(${r},${g},${b})`],['HSL',`hsl(${h[0]},${h[1]}%,${h[2]}%)`],['RGBA',`rgba(${r},${g},${b},1)`]].map(([l,v])=>`
+        <div style="background:var(--bg3);border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:12px;color:var(--text3)">${l}</span>
+          <span style="font-size:13px;font-family:monospace">${v}</span>
+          <button class="copy-btn" style="padding:4px 10px;font-size:11px" onclick="navigator.clipboard.writeText('${v}');this.textContent='OK';setTimeout(()=>this.textContent='Copy',1500)">Copy</button>
+        </div>`).join('')}
+    </div>`;
+  genPalette(hex);
+}
+function hexToColor(){
+  const hex = document.getElementById('color-hex')?.value;
+  if(hex && /^#[0-9a-f]{6}$/i.test(hex)){
+    document.getElementById('color-pick').value = hex;
+    updateColor();
+  }
+}
+function randomColor(){
+  const hex = '#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0');
+  document.getElementById('color-pick').value = hex;
+  updateColor();
+}
+function rgbToHsl(r,g,b){
+  r/=255;g/=255;b/=255;
+  const max=Math.max(r,g,b),min=Math.min(r,g,b);let h,s,l=(max+min)/2;
+  if(max===min){h=s=0}else{const d=max-min;s=l>0.5?d/(2-max-min):d/(max+min);switch(max){case r:h=((g-b)/d+(g<b?6:0))/6;break;case g:h=((b-r)/d+2)/6;break;case b:h=((r-g)/d+4)/6;break}}
+  return [Math.round(h*360),Math.round(s*100),Math.round(l*100)];
+}
+function genPalette(baseHex){
+  const hex = baseHex || document.getElementById('color-pick')?.value || '#6c63ff';
+  const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+  const palette=[];
+  for(let i=0;i<10;i++){
+    const f=0.1+i*0.09;
+    const nr=Math.min(255,Math.round(r+(255-r)*f*0.3));
+    const ng=Math.min(255,Math.round(g+(255-g)*f*0.3));
+    const nb=Math.min(255,Math.round(b+(255-b)*f*0.3));
+    palette.push(`#${nr.toString(16).padStart(2,'0')}${ng.toString(16).padStart(2,'0')}${nb.toString(16).padStart(2,'0')}`);
+  }
+  const pg = document.getElementById('palette-grid');
+  if(pg) pg.innerHTML = palette.map(c=>`<div><div class="swatch" style="background:${c}" onclick="navigator.clipboard.writeText('${c}');this.style.transform='scale(0.9)';setTimeout(()=>this.style.transform='',200)" title="${c}"></div><div class="swatch-info">${c}</div></div>`).join('');
+}
+
+// MARKDOWN
+function renderMD(){
+  const text = document.getElementById('md-input')?.value || '';
+  let html = text
+    .replace(/^### (.*$)/gm,'<h3 style="font-size:16px;margin:12px 0 6px;color:var(--text)">$1</h3>')
+    .replace(/^## (.*$)/gm,'<h2 style="font-size:20px;margin:16px 0 8px;color:var(--text)">$1</h2>')
+    .replace(/^# (.*$)/gm,'<h1 style="font-size:26px;margin:20px 0 10px;color:var(--text)">$1</h1>')
+    .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+    .replace(/\*(.*?)\*/g,'<em>$1</em>')
+    .replace(/`(.*?)`/g,'<code style="background:var(--bg);padding:2px 6px;border-radius:4px;font-family:monospace;font-size:13px">$1</code>')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2" style="color:var(--accent)" target="_blank">$1</a>')
+    .replace(/^- (.*$)/gm,'<li style="margin-left:20px;margin-bottom:4px">$1</li>')
+    .replace(/\n/g,'<br>');
+  const preview = document.getElementById('md-preview');
+  if(preview) preview.innerHTML = html;
+}
+
+// WORD COUNT
+function countWords(){
+  const text = document.getElementById('wc-input')?.value || '';
+  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+  const chars = text.length;
+  const sentences = text.split(/[.!?]+/).filter(s=>s.trim()).length;
+  const readTime = Math.ceil(words/200);
+  const els = {'wc-words':words,'wc-chars':chars,'wc-sentences':sentences,'wc-read':readTime+'m'};
+  Object.entries(els).forEach(([id,val])=>{const el=document.getElementById(id);if(el)el.textContent=val});
+}
+
+// AGE
+function calcAge(){
+  const dob = new Date(document.getElementById('age-dob')?.value);
+  if(isNaN(dob)) return;
+  const now = new Date();
+  const diff = now - dob;
+  const days = Math.floor(diff/86400000);
+  const years = Math.floor(days/365.25);
+  const months = Math.floor((days%365.25)/30.44);
+  const remDays = Math.floor((days%365.25)%30.44);
+  const nextBday = new Date(dob);
+  nextBday.setFullYear(now.getFullYear());
+  if(nextBday < now) nextBday.setFullYear(now.getFullYear()+1);
+  const daysToB = Math.ceil((nextBday-now)/86400000);
+  document.getElementById('age-result').innerHTML = `
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-val">${years}</div><div class="stat-lbl">Years</div></div>
+      <div class="stat-card"><div class="stat-val">${months}</div><div class="stat-lbl">Months</div></div>
+      <div class="stat-card"><div class="stat-val">${remDays}</div><div class="stat-lbl">Days</div></div>
+      <div class="stat-card"><div class="stat-val">${days.toLocaleString()}</div><div class="stat-lbl">Days Lived</div></div>
+    </div>
+    <div class="result-box" style="text-align:center;font-size:16px">
+      <div style="color:var(--accent3);font-size:20px;font-weight:700;margin-bottom:8px">Next Birthday in ${daysToB} days</div>
+      <div style="color:var(--text2)">You have lived ${(days*24*60).toLocaleString()} minutes!</div>
+    </div>`;
+}
+
+// URL SHORTENER
+let urlStore = JSON.parse(localStorage.getItem('tenseuse-urls')||'{}');
+function shortenURL(){
+  const long = document.getElementById('url-long')?.value;
+  const custom = document.getElementById('url-custom')?.value;
+  if(!long) return;
+  const key = custom || 'tu-'+Math.random().toString(36).slice(2,6);
+  urlStore[key] = long;
+  try{localStorage.setItem('tenseuse-urls',JSON.stringify(urlStore))}catch(e){}
+  const short = `tenseuse.local/${key}`;
+  document.getElementById('url-result').innerHTML = `
+    <div class="result-box" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <span style="font-family:monospace;color:var(--accent)">${short}</span>
+      <button class="copy-btn" onclick="navigator.clipboard.writeText('${long}');this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',1500)">Copy original</button>
+    </div>`;
+  renderURLList();
+}
+function renderURLList(){
+  const keys = Object.keys(urlStore);
+  if(!keys.length) return;
+  const el = document.getElementById('url-list');
+  if(!el) return;
+  el.innerHTML = `<div class="label" style="margin-bottom:8px">Saved Links (${keys.length})</div>`+
+    keys.map(k=>`<div style="background:var(--bg3);border-radius:8px;padding:10px 12px;margin-bottom:6px;font-size:13px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <span style="color:var(--accent);font-family:monospace">/${k}</span>
+      <span style="color:var(--text2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px">${urlStore[k]}</span>
+      <button class="copy-btn" style="font-size:11px;padding:4px 10px" onclick="navigator.clipboard.writeText('${urlStore[k]}')">Copy</button>
+    </div>`).join('');
+}
+
+// TYPING TEST
+const typingTexts = [
+  "The quick brown fox jumps over the lazy dog while the sun sets behind the mountains.",
+  "Learning to type fast requires consistent practice and proper finger placement on the keyboard.",
+  "Technology has transformed the way we communicate work and live our daily lives every single day.",
+  "A journey of a thousand miles begins with a single step taken with confidence and determination.",
+  "The best way to predict the future is to invent it using creativity and hard work.",
+];
+let typingTarget='', typingTimer=null, typingTimeLeft=60, typingStarted=false, typingCorrect=0, typingTotal=0;
+function startTypingTest(){
+  typingTarget = typingTexts[Math.floor(Math.random()*typingTexts.length)];
+  typingTimeLeft=60; typingStarted=false; typingCorrect=0; typingTotal=0;
+  clearInterval(typingTimer);
+  const inp = document.getElementById('t-input');
+  if(inp){inp.value='';inp.disabled=false;inp.focus()}
+  renderTypingText('');
+  const tv = document.getElementById('t-time');if(tv)tv.textContent='60';
+  const wv = document.getElementById('t-wpm');if(wv)wv.textContent='0';
+  const av = document.getElementById('t-acc');if(av)av.textContent='100%';
+}
+function resetTyping(){startTypingTest()}
+function renderTypingText(typed){
+  const el = document.getElementById('t-text');
+  if(!el) return;
+  let html='';
+  for(let i=0;i<typingTarget.length;i++){
+    if(i<typed.length){
+      html+=typed[i]===typingTarget[i]?`<span class="char-correct">${typingTarget[i]}</span>`:`<span class="char-wrong">${typingTarget[i]}</span>`;
+    } else if(i===typed.length){
+      html+=`<span class="char-current">${typingTarget[i]}</span>`;
+    } else {
+      html+=`<span style="color:var(--text3)">${typingTarget[i]}</span>`;
+    }
+  }
+  el.innerHTML=html;
+}
+function checkTyping(){
+  const inp = document.getElementById('t-input');
+  if(!inp) return;
+  const typed = inp.value;
+  if(!typingStarted && typed.length===1){
+    typingStarted=true;
+    typingTimer=setInterval(()=>{
+      typingTimeLeft--;
+      const tv=document.getElementById('t-time');if(tv)tv.textContent=typingTimeLeft;
+      if(typingTimeLeft<=0){clearInterval(typingTimer);inp.disabled=true;}
+    },1000);
+  }
+  renderTypingText(typed);
+  let correct=0;
+  for(let i=0;i<typed.length;i++) if(typed[i]===typingTarget[i]) correct++;
+  const wpm = Math.round((typed.length/5)/(((60-typingTimeLeft)||1)/60));
+  const acc = typed.length ? Math.round((correct/typed.length)*100) : 100;
+  const wv=document.getElementById('t-wpm');if(wv)wv.textContent=wpm;
+  const av=document.getElementById('t-acc');if(av)av.textContent=acc+'%';
+}
+
+// NAME PICKER
+function pickRandom(){
+  const names = document.getElementById('picker-names')?.value.trim().split('\n').filter(n=>n.trim());
+  const teams = parseInt(document.getElementById('picker-teams')?.value)||1;
+  if(!names||!names.length) return;
+  const shuffled = [...names].sort(()=>Math.random()-0.5);
+  let html='';
+  if(teams===1){
+    const picked = shuffled[0];
+    html=`<div class="result-big pop-in" style="margin-top:16px">${picked}</div>`;
+    const rect = document.getElementById('picker-result')?.getBoundingClientRect();
+    if(rect) spawnParticles(rect.left+rect.width/2, rect.top+rect.height/2, 'var(--accent)');
+  } else {
+    const grouped=Array.from({length:teams},(_,i)=>shuffled.filter((_2,j)=>j%teams===i));
+    html=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:16px">
+      ${grouped.map((g,i)=>`<div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px">
+        <div style="font-weight:700;color:var(--accent);margin-bottom:8px;font-size:13px">Team ${i+1}</div>
+        ${g.map(n=>`<div style="padding:6px 0;border-bottom:1px solid var(--border2);font-size:14px">${n}</div>`).join('')}
+      </div>`).join('')}
+    </div>`;
+  }
+  document.getElementById('picker-result').innerHTML=html;
+}
+
+// 3D DICE/COIN
+function initDiceCanvas(){
+  const canvas = document.getElementById('diceCanvas');
+  if(!canvas) return;
+  const ctx2 = canvas.getContext('2d');
+  canvas.width = canvas.offsetWidth;
+  canvas.height = 220;
+  drawIdleDice(ctx2, canvas.width, canvas.height);
+}
+function drawIdleDice(ctx2, W2, H2){
+  ctx2.clearRect(0,0,W2,H2);
+  // Simple 3D cube
+  const cx=W2/2, cy=H2/2, s=60;
+  const ox=20, oy=-20;
+  // Front face
+  ctx2.fillStyle='rgba(108,99,255,0.8)';
+  ctx2.strokeStyle='rgba(108,99,255,1)';
+  ctx2.lineWidth=2;
+  roundRect(ctx2,cx-s,cy-s,s*2,s*2,8);ctx2.fill();ctx2.stroke();
+  // Top face
+  ctx2.fillStyle='rgba(108,99,255,0.5)';
+  ctx2.beginPath();ctx2.moveTo(cx-s,cy-s);ctx2.lineTo(cx-s+ox,cy-s+oy);ctx2.lineTo(cx+s+ox,cy-s+oy);ctx2.lineTo(cx+s,cy-s);ctx2.closePath();ctx2.fill();ctx2.stroke();
+  // Right face
+  ctx2.fillStyle='rgba(108,99,255,0.35)';
+  ctx2.beginPath();ctx2.moveTo(cx+s,cy-s);ctx2.lineTo(cx+s+ox,cy-s+oy);ctx2.lineTo(cx+s+ox,cy+s+oy);ctx2.lineTo(cx+s,cy+s);ctx2.closePath();ctx2.fill();ctx2.stroke();
+  // Dots
+  ctx2.fillStyle='white';
+  [[cx,cy],[cx-20,cy-20],[cx+20,cy+20],[cx-20,cy+20],[cx+20,cy-20]].forEach(([x,y])=>{ctx2.beginPath();ctx2.arc(x,y,5,0,Math.PI*2);ctx2.fill()});
+}
+function roundRect(ctx2,x,y,w,h,r){ctx2.beginPath();ctx2.moveTo(x+r,y);ctx2.lineTo(x+w-r,y);ctx2.arcTo(x+w,y,x+w,y+r,r);ctx2.lineTo(x+w,y+h-r);ctx2.arcTo(x+w,y+h,x+w-r,y+h,r);ctx2.lineTo(x+r,y+h);ctx2.arcTo(x,y+h,x,y+h-r,r);ctx2.lineTo(x,y+r);ctx2.arcTo(x,y,x+r,y,r);ctx2.closePath()}
+
+let diceAnimating=false;
+function rollDice(){
+  if(diceAnimating) return;
+  diceAnimating=true;
+  const canvas=document.getElementById('diceCanvas');
+  if(!canvas) return;
+  const ctx2=canvas.getContext('2d');
+  canvas.width=canvas.offsetWidth;
+  canvas.height=220;
+  const result=Math.floor(Math.random()*6)+1;
+  let frame=0,frames=40;
+  function animate(){
+    ctx2.clearRect(0,0,canvas.width,220);
+    const progress=frame/frames;
+    const cx=canvas.width/2,cy=110,s=60;
+    const ox=20,oy=-20;
+    const scale=1+0.3*Math.sin(progress*Math.PI);
+    const rotation=progress*Math.PI*4;
+    ctx2.save();ctx2.translate(cx,cy);ctx2.rotate(rotation*0.1);ctx2.scale(scale,scale);ctx2.translate(-cx,-cy);
+    ctx2.fillStyle=`rgba(108,99,255,${0.5+0.5*Math.sin(frame*0.5)})`;ctx2.strokeStyle='rgba(108,99,255,1)';ctx2.lineWidth=2;
+    roundRect(ctx2,cx-s,cy-s,s*2,s*2,8);ctx2.fill();ctx2.stroke();
+    ctx2.fillStyle=`rgba(108,99,255,${0.3+0.2*Math.sin(frame*0.5)})`;
+    ctx2.beginPath();ctx2.moveTo(cx-s,cy-s);ctx2.lineTo(cx-s+ox,cy-s+oy);ctx2.lineTo(cx+s+ox,cy-s+oy);ctx2.lineTo(cx+s,cy-s);ctx2.closePath();ctx2.fill();ctx2.stroke();
+    ctx2.fillStyle=`rgba(108,99,255,${0.2+0.15*Math.sin(frame*0.5)})`;
+    ctx2.beginPath();ctx2.moveTo(cx+s,cy-s);ctx2.lineTo(cx+s+ox,cy-s+oy);ctx2.lineTo(cx+s+ox,cy+s+oy);ctx2.lineTo(cx+s,cy+s);ctx2.closePath();ctx2.fill();ctx2.stroke();
+    const tmpResult=Math.floor(Math.random()*6)+1;
+    ctx2.restore();
+    ctx2.fillStyle='white';ctx2.font='bold 36px Orbitron,monospace';ctx2.textAlign='center';ctx2.textBaseline='middle';
+    ctx2.fillText(frame<frames?tmpResult:result,cx,cy);
+    frame++;
+    if(frame<=frames) requestAnimationFrame(animate);
+    else{diceAnimating=false;const el=document.getElementById('dice-result');if(el){el.style.display='block';el.textContent=`Rolled: ${result}`;el.classList.add('pop-in')}}
+  }
+  document.getElementById('dice-result').style.display='none';
+  animate();
+}
+
+function flipCoin(){
+  const canvas=document.getElementById('diceCanvas');
+  if(!canvas) return;
+  const ctx2=canvas.getContext('2d');
+  canvas.width=canvas.offsetWidth;canvas.height=220;
+  const result=Math.random()>0.5?'HEADS':'TAILS';
+  let frame=0,frames=50;
+  function animate(){
+    ctx2.clearRect(0,0,canvas.width,220);
+    const progress=frame/frames;
+    const scaleX=Math.abs(Math.cos(progress*Math.PI*3));
+    const cx=canvas.width/2,cy=110,r=70;
+    ctx2.save();ctx2.translate(cx,cy);ctx2.scale(scaleX,1);
+    const isHeads=Math.floor(progress*6)%2===0;
+    ctx2.beginPath();ctx2.arc(0,0,r,0,Math.PI*2);
+    ctx2.fillStyle=isHeads?'rgba(247,201,72,0.9)':'rgba(180,180,220,0.9)';ctx2.fill();
+    ctx2.strokeStyle='rgba(255,255,255,0.3)';ctx2.lineWidth=3;ctx2.stroke();
+    ctx2.fillStyle='rgba(0,0,0,0.6)';ctx2.font='bold 22px Orbitron,monospace';ctx2.textAlign='center';ctx2.textBaseline='middle';
+    if(scaleX>0.1) ctx2.fillText(isHeads?'H':'T',0,0);
+    ctx2.restore();
+    frame++;
+    if(frame<=frames) requestAnimationFrame(animate);
+    else{const el=document.getElementById('dice-result');if(el){el.style.display='block';el.textContent=result;el.classList.add('pop-in')}}
+  }
+  document.getElementById('dice-result').style.display='none';
+  animate();
+}
+
+// BMI
+function calcBMI(){
+  const w=parseFloat(document.getElementById('bmi-w')?.value);
+  const h=parseFloat(document.getElementById('bmi-h')?.value)/100;
+  if(!w||!h) return;
+  const bmi=(w/(h*h)).toFixed(1);
+  let cat,color;
+  if(bmi<18.5){cat='Underweight';color='#00c6ff'}
+  else if(bmi<25){cat='Normal';color='#43e97b'}
+  else if(bmi<30){cat='Overweight';color='#f7c948'}
+  else{cat='Obese';color='#ff6584'}
+  const pct=Math.min(100,Math.max(0,(bmi-15)/25*100));
+  document.getElementById('bmi-result').innerHTML=`
+    <div class="result-big" style="color:${color}">${bmi} — ${cat}</div>
+    <div class="progress"><div class="progress-fill" style="width:${pct}%;background:${color}"></div></div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px;font-size:12px;text-align:center">
+      ${[['<18.5','Underweight','#00c6ff'],['18.5-24.9','Normal','#43e97b'],['25-29.9','Overweight','#f7c948'],['>30','Obese','#ff6584']].map(([r,l,c])=>`<div style="padding:8px;background:${c}20;border-radius:8px;border:1px solid ${c}40"><div style="color:${c};font-weight:700">${r}</div><div style="color:var(--text3)">${l}</div></div>`).join('')}
+    </div>`;
+}
+
+// EMI
+function calcEMI(){
+  const p=parseFloat(document.getElementById('emi-amt')?.value);
+  const r=parseFloat(document.getElementById('emi-rate')?.value)/12/100;
+  const n=parseInt(document.getElementById('emi-tenure')?.value);
+  const lbl=document.getElementById('emi-tenure-label');
+  if(lbl) lbl.textContent=`Tenure: ${n} months (${(n/12).toFixed(1)} years)`;
+  if(!p||!r||!n) return;
+  const emi=p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+  const total=emi*n;
+  const interest=total-p;
+  const pct=Math.round((p/total)*100);
+  document.getElementById('emi-result').innerHTML=`
+    <div class="result-big">₹${Math.round(emi).toLocaleString()}/month</div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-val" style="font-size:16px">₹${Math.round(p).toLocaleString()}</div><div class="stat-lbl">Principal</div></div>
+      <div class="stat-card"><div class="stat-val" style="font-size:16px;color:var(--accent2)">₹${Math.round(interest).toLocaleString()}</div><div class="stat-lbl">Interest</div></div>
+      <div class="stat-card"><div class="stat-val" style="font-size:16px;color:var(--accent3)">₹${Math.round(total).toLocaleString()}</div><div class="stat-lbl">Total</div></div>
+    </div>
+    <div class="progress"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <div style="font-size:13px;color:var(--text3);margin-top:6px">${pct}% principal, ${100-pct}% interest</div>`;
+}
+</script>
+</body>
+</html>
