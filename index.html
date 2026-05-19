@@ -1,1 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TenseUse — Ultimate Toolkit</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#080810;--bg2:#10101c;--bg3:#18182a;--card:#12121e;--text:#f0f0ff;--text2:#8888b0;--text3:#44446a;--a:#6c63ff;--a2:#ff6080;--a3:#3de87a;--a4:#f7c848;--border:rgba(108,99,255,0.18);--r:14px}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;overflow-x:hidden}
+body.t-galaxy{--bg:#04040f;--bg2:#08081a;--bg3:#0d0d22;--card:#080816;--a:#8877ff;--a2:#ff79b0;--border:rgba(136,119,255,0.18)}
+body.t-neon{--bg:#020810;--bg2:#040e18;--bg3:#061420;--card:#040c18;--a:#00e5ff;--a2:#ff00cc;--a3:#00ff88;--border:rgba(0,229,255,0.18)}
+body.t-cyber{--bg:#080400;--bg2:#120800;--bg3:#1a0e00;--card:#100600;--a:#ff9200;--a2:#ff0044;--a3:#aaff00;--border:rgba(255,146,0,0.18)}
+body.t-light{--bg:#f4f4ff;--bg2:#eaeaff;--bg3:#e0e0ff;--card:#fff;--text:#1a1a30;--text2:#5555aa;--text3:#9999cc;--border:rgba(92,83,255,0.15)}
+body.t-forest{--bg:#030a03;--bg2:#060f06;--bg3:#0a160a;--card:#050c05;--a:#44ff80;--a2:#88ff44;--a3:#ffcc00;--border:rgba(68,255,128,0.18)}
+body.t-candy{--bg:#12031a;--bg2:#1a0525;--bg3:#220830;--card:#160420;--a:#ff44ff;--a2:#44ffcc;--a3:#ffff44;--border:rgba(255,68,255,0.18)}
 
+/* ENTRANCE */
+#entrance{position:fixed;inset:0;z-index:9999;background:#050508;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;transition:opacity 0.6s}
+#entCanvas{position:absolute;inset:0;width:100%;height:100%}
+.ent-inner{position:relative;z-index:2;text-align:center;padding:24px}
+.ent-logo{font-family:'Orbitron',sans-serif;font-size:clamp(44px,9vw,90px);font-weight:900;letter-spacing:5px;background:linear-gradient(135deg,#6c63ff,#ff6080,#3de87a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;opacity:0;transform:translateY(36px);transition:opacity 1s ease,transform 1s ease}
+.ent-sub{font-size:13px;letter-spacing:4px;text-transform:uppercase;color:#555580;margin-top:10px;opacity:0;transition:opacity 0.8s ease 0.4s}
+.ent-q{font-size:17px;color:#7070a0;margin:44px 0 28px;opacity:0;transition:opacity 0.6s ease 0.9s;font-weight:300}
+.tcards{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:820px;padding:0 20px;opacity:0;transform:translateY(20px);transition:opacity 0.7s ease 1.1s,transform 0.7s ease 1.1s}
+.tc{width:110px;padding:18px 10px;border-radius:16px;border:1.5px solid rgba(255,255,255,0.07);cursor:pointer;text-align:center;transition:all 0.25s;background:rgba(255,255,255,0.02)}
+.tc:hover{transform:translateY(-7px) scale(1.05);border-color:rgba(255,255,255,0.3);background:rgba(255,255,255,0.06)}
+.tc-orb{width:50px;height:50px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center}
+.tc-name{font-size:13px;font-weight:700;color:#fff}
+.tc-sub{font-size:10px;color:#44445a;margin-top:2px}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(8,8,16,0.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 20px}
+body.t-light nav{background:rgba(244,244,255,0.9)}
+.nav-i{max-width:1100px;margin:0 auto;display:flex;align-items:center;height:58px;gap:12px}
+.nav-logo{font-family:'Orbitron',sans-serif;font-size:17px;font-weight:900;background:linear-gradient(135deg,var(--a),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;flex-shrink:0}
+.nav-srch{flex:1;max-width:300px;position:relative}
+.nav-srch input{width:100%;padding:8px 12px 8px 34px;background:var(--bg3);border:1px solid var(--border);border-radius:20px;color:var(--text);font-size:13px;outline:none;font-family:'Inter',sans-serif;transition:border-color 0.2s}
+.nav-srch input:focus{border-color:var(--a)}
+.nav-srch svg{position:absolute;left:11px;top:50%;transform:translateY(-50%)}
+.nav-btn{margin-left:auto;padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-size:11px;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600;transition:all 0.2s;flex-shrink:0}
+.nav-btn:hover{background:var(--a);color:#fff;border-color:var(--a)}
+
+/* HERO */
+.hero{text-align:center;padding:52px 20px 32px;max-width:660px;margin:0 auto}
+.hero h1{font-family:'Orbitron',sans-serif;font-size:clamp(22px,4vw,42px);font-weight:900;line-height:1.2;margin-bottom:12px}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--a),var(--a2),var(--a3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{color:var(--text2);font-size:15px;line-height:1.7;margin-bottom:24px}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.pill{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:6px 16px;font-size:12px;color:var(--text2)}
+.pill strong{color:var(--a);font-family:'Orbitron',sans-serif;font-size:13px;display:block}
+
+/* GRID */
+.section{max-width:1100px;margin:0 auto;padding:0 20px 80px}
+.sec-lbl{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--text3);margin-bottom:16px;font-family:'Orbitron',sans-serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:13px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:20px;cursor:pointer;transition:transform 0.25s,border-color 0.25s,box-shadow 0.25s;position:relative;overflow:hidden}
+.card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--a),var(--a2));opacity:0;transition:opacity 0.25s;pointer-events:none}
+.card:hover{transform:translateY(-5px);border-color:var(--a);box-shadow:0 14px 36px rgba(0,0,0,0.35)}
+.card:hover::after{opacity:0.04}
+.card>*{position:relative;z-index:1}
+.c-icon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;transition:transform 0.25s}
+.card:hover .c-icon{transform:scale(1.12) rotate(4deg)}
+.c-name{font-size:15px;font-weight:700;margin-bottom:4px}
+.c-desc{font-size:12px;color:var(--text2);line-height:1.5;margin-bottom:10px}
+.c-tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:10px;font-weight:700}
+
+/* MODAL */
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(10px);z-index:500;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity 0.25s}
+#overlay.on{opacity:1;pointer-events:all}
+#modal{background:var(--bg2);border:1px solid var(--border);border-radius:20px;width:100%;max-width:680px;max-height:90vh;overflow-y:auto;padding:26px;position:relative;transform:scale(0.93);transition:transform 0.25s;box-shadow:0 36px 80px rgba(0,0,0,0.55)}
+#overlay.on #modal{transform:scale(1)}
+.m-x{position:absolute;top:13px;right:13px;width:28px;height:28px;border-radius:50%;border:1px solid var(--border);background:var(--bg3);cursor:pointer;color:var(--text2);font-size:15px;display:flex;align-items:center;justify-content:center;transition:all 0.2s;z-index:10}
+.m-x:hover{background:var(--a2);color:#fff}
+.m-ttl{font-family:'Orbitron',sans-serif;font-size:19px;font-weight:900;margin-bottom:4px}
+.m-sub{color:var(--text2);font-size:12px;margin-bottom:22px}
+
+/* FORM ELEMENTS */
+.lbl{font-size:11px;font-weight:600;color:var(--text2);margin-bottom:5px;display:block;letter-spacing:0.3px}
+.inp{width:100%;padding:10px 13px;background:var(--bg3);border:1.5px solid var(--border);border-radius:9px;color:var(--text);font-size:13px;outline:none;font-family:'Inter',sans-serif;transition:border-color 0.2s;margin-bottom:11px}
+.inp:focus{border-color:var(--a)}
+textarea.inp{resize:vertical;min-height:100px}
+select.inp{cursor:pointer}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.btn{padding:10px 20px;border-radius:9px;border:none;background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;font-size:13px;cursor:pointer;font-weight:700;font-family:'Inter',sans-serif;transition:transform 0.2s,box-shadow 0.2s;display:inline-flex;align-items:center;gap:7px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 20px rgba(108,99,255,0.35)}
+.btn.o{background:transparent;border:1.5px solid var(--border);color:var(--text2)}
+.btn.o:hover{border-color:var(--a);color:var(--a)}
+.res{background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:14px;margin-top:13px;font-size:13px;line-height:1.7;word-break:break-all}
+.big{font-family:'Orbitron',sans-serif;font-size:28px;font-weight:900;color:var(--a);text-align:center;padding:18px;background:var(--bg3);border:1px solid var(--border);border-radius:9px;margin-top:13px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(85px,1fr));gap:9px;margin:13px 0}
+.sc{background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:11px;text-align:center}
+.sv{font-family:'Orbitron',sans-serif;font-size:19px;font-weight:900;color:var(--a)}
+.sl{font-size:10px;color:var(--text3);margin-top:2px;text-transform:uppercase;letter-spacing:0.5px}
+.prog{height:6px;background:var(--bg3);border-radius:3px;overflow:hidden;margin:7px 0}
+.pf{height:100%;background:linear-gradient(90deg,var(--a),var(--a2));border-radius:3px;transition:width 0.5s}
+input[type=range]{width:100%;accent-color:var(--a);margin:5px 0}
+input[type=color]{width:42px;height:32px;border-radius:7px;border:1px solid var(--border);background:none;cursor:pointer;padding:2px}
+.cpb{padding:5px 10px;border-radius:7px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-size:11px;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.2s;margin-left:5px}
+.cpb:hover,.cpb.ok{background:var(--a);color:#fff;border-color:var(--a)}
+canvas.c3d{width:100%;height:195px;border-radius:9px;background:var(--bg3);border:1px solid var(--border);display:block}
+@keyframes popIn{0%{transform:scale(0)}70%{transform:scale(1.1)}100%{transform:scale(1)}}
+.pop{animation:popIn 0.35s cubic-bezier(.175,.885,.32,1.275)}
+@keyframes fu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.fu{animation:fu 0.4s ease both}
+.tdisp{background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:14px;font-size:16px;line-height:2;margin:13px 0;min-height:68px}
+.ok{color:var(--a3)}.err{color:var(--a2);text-decoration:underline}.cur{border-bottom:2px solid var(--a)}.dim{color:var(--text3)}
+.swg{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:10px}
+.sw{height:40px;border-radius:7px;cursor:pointer;transition:transform 0.15s}
+.sw:hover{transform:scale(1.1)}
+.sw-l{font-size:10px;color:var(--text3);text-align:center;margin-top:2px}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:var(--a);border-radius:2px}
+@media(max-width:580px){.r2{grid-template-columns:1fr}.nav-srch{display:none}.grid{grid-template-columns:1fr 1fr}.hero{padding:32px 14px 20px}}
+@media(max-width:360px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div id="entrance">
+  <canvas id="entCanvas"></canvas>
+  <div class="ent-inner">
+    <div class="ent-logo" id="elogo">TenseUse</div>
+    <div class="ent-sub" id="esub">The Ultimate Free Toolkit</div>
+    <div class="ent-q" id="eq">Choose your theme</div>
+    <div class="tcards" id="tcards">
+      <div class="tc" onclick="launch('dark')">
+        <div class="tc-orb" style="background:radial-gradient(circle,#6c63ff,#1a1a3a)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>
+        <div class="tc-name">Dark</div><div class="tc-sub">Deep classic</div>
+      </div>
+      <div class="tc" onclick="launch('galaxy')">
+        <div class="tc-orb" style="background:radial-gradient(circle,#8877ff,#ff79b0 60%,#3de87a)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></div>
+        <div class="tc-name">Galaxy</div><div class="tc-sub">Deep space</div>
+      </div>
+      <div class="tc" onclick="launch('neon')">
+        <div class="tc-orb" style="background:radial-gradient(circle,#00e5ff,#ff00cc)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <div class="tc-name">Neon</div><div class="tc-sub">Electric glow</div>
+      </div>
+      <div class="tc" onclick="launch('cyber')">
+        <div class="tc-orb" style="background:radial-gradient(circle,#ff9200,#ff0044)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <div class="tc-name">Cyber</div><div class="tc-sub">Orange matrix</div>
+      </div>
+      <div class="tc" onclick="launch('light')">
+        <div class="tc-orb" style="background:radial-gradient(circle,#f7c848,#ff9200)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></div>
+        <div class="tc-name">Light</div><div class="tc-sub">Clean bright</div>
+      </div>
+      <div class="tc" onclick="launch('forest')">
+        <div class="tc-orb" style="background:radial-gradient(circle,#44ff80,#006620)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2L2 19h20L12 2z"/><path d="M12 10v6M9 19h6"/></svg></div>
+        <div class="tc-name">Forest</div><div class="tc-sub">Nature green</div>
+      </div>
+      <div class="tc" onclick="launch('candy')">
+        <div class="tc-orb" style="background:radial-gradient(circle,#ff44ff,#44ffcc)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></div>
+        <div class="tc-name">Candy</div><div class="tc-sub">Sweet wild</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="app" style="display:none">
+  <nav>
+    <div class="nav-i">
+      <div class="nav-logo">TenseUse</div>
+      <div class="nav-srch">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#44446a" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" placeholder="Search tools..." oninput="filterGrid(this.value)">
+      </div>
+      <button class="nav-btn" onclick="backToEntrance()">Theme</button>
+    </div>
+  </nav>
+  <div class="hero">
+    <h1>Every tool you need.<br><em>Zero login. Free forever.</em></h1>
+    <p>15 powerful tools in one place. No ads, no tracking, works offline.</p>
+    <div class="pills">
+      <div class="pill"><strong>15</strong>Tools</div>
+      <div class="pill"><strong>7</strong>Themes</div>
+      <div class="pill"><strong>0</strong>Login</div>
+      <div class="pill"><strong>Free</strong>Forever</div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="sec-lbl">All Tools</div>
+    <div class="grid" id="grid"></div>
+  </div>
+</div>
+
+<div id="overlay" onclick="olClick(event)">
+  <div id="modal">
+    <button class="m-x" onclick="closeMod()">&#x2715;</button>
+    <div id="mc"></div>
+  </div>
+</div>
+
+<script>
+// ENTRANCE PARTICLES
+(function(){
+  var c=document.getElementById('entCanvas'),ctx=c.getContext('2d'),pts=[];
+  function rsz(){c.width=innerWidth;c.height=innerHeight}rsz();window.addEventListener('resize',rsz);
+  for(var i=0;i<80;i++)pts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.2+.3});
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    pts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>c.width)p.vx*=-1;if(p.y<0||p.y>c.height)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(108,99,255,0.5)';ctx.fill();});
+    for(var i=0;i<pts.length;i++)for(var j=i+1;j<pts.length;j++){var dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<110){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle='rgba(108,99,255,'+(1-d/110)*.13+')';ctx.lineWidth=.7;ctx.stroke();}}
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ENTRANCE ANIM
+setTimeout(function(){var e=document.getElementById('elogo');e.style.opacity='1';e.style.transform='translateY(0)';},150);
+setTimeout(function(){document.getElementById('esub').style.opacity='1';},500);
+setTimeout(function(){document.getElementById('eq').style.opacity='1';},900);
+setTimeout(function(){var t=document.getElementById('tcards');t.style.opacity='1';t.style.transform='translateY(0)';},1100);
+
+function launch(theme){
+  document.body.className='t-'+theme;
+  var e=document.getElementById('entrance');
+  e.style.opacity='0';
+  setTimeout(function(){e.style.display='none';document.getElementById('app').style.display='block';},600);
+}
+function backToEntrance(){
+  document.getElementById('app').style.display='none';
+  var e=document.getElementById('entrance');e.style.display='flex';e.style.opacity='1';
+}
+
+// TOOLS
+var tools=[
+  {id:'password',name:'PasswordDNA',desc:'Strong memorable passwords from your personal patterns',cat:'Security',ci:'rgba(108,99,255,0.18)',cc:'#6c63ff'},
+  {id:'tabs',name:'Tab Graveyard',desc:'Paste your open tabs — get them organised by category',cat:'Productivity',ci:'rgba(61,232,122,0.18)',cc:'#3de87a'},
+  {id:'split',name:'PriceSplit',desc:'Split bills with tax, tip and per-person breakdown',cat:'Finance',ci:'rgba(247,200,72,0.18)',cc:'#f7c848'},
+  {id:'offline',name:'OfflineBox',desc:'What to do with no internet — filtered by mood and time',cat:'Utility',ci:'rgba(255,96,128,0.18)',cc:'#ff6080'},
+  {id:'converter',name:'Unit Converter',desc:'Length, weight, temperature, speed, data — all in one',cat:'Utility',ci:'rgba(0,229,255,0.18)',cc:'#00e5ff'},
+  {id:'color',name:'Color Palette',desc:'Pick colors, generate palettes, copy HEX/RGB/HSL codes',cat:'Design',ci:'rgba(255,96,128,0.18)',cc:'#ff6080'},
+  {id:'markdown',name:'Markdown Editor',desc:'Write Markdown and see it rendered live side by side',cat:'Writing',ci:'rgba(108,99,255,0.18)',cc:'#6c63ff'},
+  {id:'words',name:'Word Counter',desc:'Count words, characters, sentences and reading time',cat:'Writing',ci:'rgba(61,232,122,0.18)',cc:'#3de87a'},
+  {id:'age',name:'Age Calculator',desc:'Exact age, total days lived and next birthday countdown',cat:'Utility',ci:'rgba(247,200,72,0.18)',cc:'#f7c848'},
+  {id:'url',name:'URL Shortener',desc:'Create short local links — no server, no tracking ever',cat:'Utility',ci:'rgba(0,229,255,0.18)',cc:'#00e5ff'},
+  {id:'typing',name:'Typing Speed',desc:'Test your WPM and accuracy with animated live feedback',cat:'Fun',ci:'rgba(255,96,128,0.18)',cc:'#ff6080'},
+  {id:'picker',name:'Name Picker',desc:'Randomly pick names or fairly split into balanced teams',cat:'Fun',ci:'rgba(108,99,255,0.18)',cc:'#6c63ff'},
+  {id:'dice',name:'Coin and Dice 3D',desc:'Flip a coin or roll dice with real 3D canvas animations',cat:'Fun',ci:'rgba(61,232,122,0.18)',cc:'#3de87a'},
+  {id:'bmi',name:'BMI Calculator',desc:'Body Mass Index with visual health category indicator',cat:'Health',ci:'rgba(255,146,0,0.18)',cc:'#ff9200'},
+  {id:'emi',name:'Loan EMI Calc',desc:'Monthly EMI, total interest and full payment breakdown',cat:'Finance',ci:'rgba(247,200,72,0.18)',cc:'#f7c848'},
+];
+
+var SVG={
+  password:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="19" height="19"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+  tabs:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="19" height="19"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
+  split:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="19" height="19"><path d="M16 3h5v5M8 3H3v5M3 16v5h5M16 21h5v-5"/><path d="M21 3 3 21"/></svg>',
+  offline:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="19" height="19"><path d="M1 6s4-2 11-2 11 2 11 2"/><path d="M5 10s3-1 7-1 7 1 7 1"/><line x1="2" y1="2" x2="22" y2="22" stroke-width="2.5"/></svg>',
+  converter:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="19" height="19"><path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/></svg>',
+  color:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="19" height="19"><circle cx="12" cy="12" r="10"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.5" fill="currentColor"/><circle cx="12" cy="16" r="1.5" fill="currentColor"/></svg>',
+  markdown:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="19" height="19"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/></svg>',
+  words:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="19" height="19"><path d="M4 6h16M4 10h12M4 14h10M4 18h6"/></svg>',
+  age:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="19" height="19"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+  url:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="19" height="19"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+  typing:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="19" height="19"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>',
+  picker:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="19" height="19"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  dice:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="19" height="19"><rect x="2" y="10" width="12" height="12" rx="2"/><circle cx="7" cy="15" r="1" fill="currentColor"/><circle cx="11" cy="15" r="1" fill="currentColor"/><circle cx="9" cy="19" r="1" fill="currentColor"/><path d="M6 10V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-4"/></svg>',
+  bmi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="19" height="19"><path d="M12 2a4 4 0 0 1 4 4v1H8V6a4 4 0 0 1 4-4z"/><path d="M8 7H5l-2 15h18L19 7h-3"/></svg>',
+  emi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="19" height="19"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
+};
+
+function renderGrid(list){
+  document.getElementById('grid').innerHTML=list.map(function(t,i){
+    return '<div class="card fu" style="animation-delay:'+(i*.04)+'s" onclick="openTool(\''+t.id+'\')">' +
+      '<div class="c-icon" style="background:'+t.ci+';color:'+t.cc+'">'+(SVG[t.id]||'')+'</div>'+
+      '<div class="c-name">'+t.name+'</div>'+
+      '<div class="c-desc">'+t.desc+'</div>'+
+      '<span class="c-tag" style="background:'+t.ci+';color:'+t.cc+'">'+t.cat+'</span></div>';
+  }).join('');
+}
+renderGrid(tools);
+function filterGrid(q){renderGrid(tools.filter(function(t){return(t.name+t.desc+t.cat).toLowerCase().indexOf(q.toLowerCase())>=0;}));}
+
+// MODAL
+function openTool(id){
+  document.getElementById('mc').innerHTML=getHTML(id);
+  document.getElementById('overlay').classList.add('on');
+  setTimeout(function(){
+    if(id==='converter')initConv();
+    if(id==='color'){updColor();genPal();}
+    if(id==='typing')startTyping();
+    if(id==='dice')initDice();
+    if(id==='split')calcSplit();
+    if(id==='url')renderURLs();
+  },50);
+}
+function olClick(e){if(e.target===document.getElementById('overlay'))closeMod();}
+function closeMod(){document.getElementById('overlay').classList.remove('on');}
+function cp(txt,bid){
+  try{navigator.clipboard.writeText(txt);}catch(e){}
+  var b=document.getElementById(bid);
+  if(b){b.textContent='Copied!';b.classList.add('ok');setTimeout(function(){b.textContent='Copy';b.classList.remove('ok');},1800);}
+}
+
+// HTML TEMPLATES
+function getHTML(id){
+  var h={
+    password:'<div class="m-ttl">PasswordDNA</div><div class="m-sub">Strong passwords built from your patterns</div>'+
+      '<label class="lbl">Base word</label><input class="inp" id="pb" placeholder="e.g. Tiger, Alex">'+
+      '<label class="lbl">Favourite number</label><input class="inp" id="pn" type="number" placeholder="42">'+
+      '<label class="lbl">Symbol</label><select class="inp" id="ps"><option>@</option><option>#</option><option>!</option><option>$</option><option>%</option><option>&</option></select>'+
+      '<label class="lbl">Length: <span id="pll">16</span></label><input type="range" min="8" max="32" value="16" id="pl" oninput="document.getElementById(\'pll\').textContent=this.value">'+
+      '<button class="btn" onclick="genPwd()" style="margin-top:8px">Generate Password</button>'+
+      '<div id="pr" style="display:none">'+
+        '<div class="res" style="display:flex;justify-content:space-between;align-items:center;font-family:monospace;font-size:16px;letter-spacing:2px">'+
+          '<span id="pt" style="word-break:break-all"></span>'+
+          '<button class="cpb" id="pcp" onclick="cp(document.getElementById(\'pt\').textContent,\'pcp\')">Copy</button>'+
+        '</div>'+
+        '<div class="prog"><div class="pf" id="psb"></div></div>'+
+        '<div style="font-size:11px;color:var(--text3);margin-top:3px" id="psl"></div>'+
+      '</div>',
+
+    tabs:'<div class="m-ttl">Tab Graveyard</div><div class="m-sub">Paste your open tab titles or URLs — one per line</div>'+
+      '<textarea class="inp" id="ti" rows="8" placeholder="YouTube - lofi beats\nStack Overflow - undefined is not a function\nAmazon cart\nGmail\nGitHub notifications\nNetflix\nReddit"></textarea>'+
+      '<button class="btn" onclick="orgTabs()">Organise My Tabs</button><div id="tr"></div>',
+
+    split:'<div class="m-ttl">PriceSplit</div><div class="m-sub">Split any bill fairly among friends</div>'+
+      '<div class="r2"><div><label class="lbl">Total Bill</label><input class="inp" id="stot" type="number" placeholder="2500" oninput="calcSplit()"></div>'+
+      '<div><label class="lbl">People</label><input class="inp" id="sppl" type="number" value="2" min="1" oninput="calcSplit()"></div></div>'+
+      '<div class="r2"><div><label class="lbl">Tax %</label><input class="inp" id="stax" type="number" placeholder="18" oninput="calcSplit()"></div>'+
+      '<div><label class="lbl">Tip %</label><input class="inp" id="stip" type="number" placeholder="10" oninput="calcSplit()"></div></div>'+
+      '<div id="sr"></div>',
+
+    offline:'<div class="m-ttl">OfflineBox</div><div class="m-sub">No internet? Here is what you can do right now</div>'+
+      '<label class="lbl">How long offline?</label>'+
+      '<select class="inp" id="ot" onchange="showOffline()"><option value="">Select time...</option><option value="15">15 minutes</option><option value="60">1 hour</option><option value="180">3 hours</option><option value="480">Half a day</option><option value="1440">Full day</option></select>'+
+      '<label class="lbl">Your mood?</label>'+
+      '<select class="inp" id="om" onchange="showOffline()"><option value="">Select mood...</option><option value="productive">Productive</option><option value="relaxed">Relaxed</option><option value="social">Social</option><option value="creative">Creative</option><option value="bored">Bored</option></select>'+
+      '<div id="or"></div>',
+
+    converter:'<div class="m-ttl">Unit Converter</div><div class="m-sub">Convert anything instantly</div>'+
+      '<select class="inp" id="ct" onchange="initConv()">'+
+        '<option value="length">Length</option><option value="weight">Weight</option><option value="temp">Temperature</option>'+
+        '<option value="speed">Speed</option><option value="area">Area</option><option value="data">Data Storage</option>'+
+      '</select>'+
+      '<div class="r2">'+
+        '<div><label class="lbl">From</label><select class="inp" id="cf" onchange="doConv()"></select><input class="inp" id="cv" type="number" placeholder="Enter value" oninput="doConv()"></div>'+
+        '<div><label class="lbl">To</label><select class="inp" id="cto" onchange="doConv()"></select><div class="big" id="cr" style="font-size:22px">—</div></div>'+
+      '</div>',
+
+    color:'<div class="m-ttl">Color Palette</div><div class="m-sub">Pick colors and copy codes instantly</div>'+
+      '<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">'+
+        '<input type="color" id="cpk" value="#6c63ff" oninput="updColor()">'+
+        '<input class="inp" id="chex" value="#6c63ff" style="margin:0;flex:1" oninput="hexInp()">'+
+        '<button class="btn" onclick="rndColor()">Random</button>'+
+      '</div>'+
+      '<div id="cprev" style="height:68px;border-radius:9px;background:#6c63ff;transition:background 0.3s;margin-bottom:12px"></div>'+
+      '<div id="ccodes"></div>'+
+      '<div style="margin-top:16px"><div class="lbl" style="margin-bottom:8px">Shades</div><div class="swg" id="swg"></div></div>',
+
+    markdown:'<div class="m-ttl">Markdown Editor</div><div class="m-sub">Write and preview live</div>'+
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">'+
+        '<div><div class="lbl" style="margin-bottom:6px">Input</div><textarea class="inp" id="mdi" style="height:250px;font-family:monospace;font-size:12px" oninput="renderMD()" placeholder="# Hello\n\n**Bold** and *italic*\n\n- Item 1\n- Item 2\n\n[Link](https://example.com)"></textarea></div>'+
+        '<div><div class="lbl" style="margin-bottom:6px">Preview</div><div id="mdp" style="background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:12px;min-height:250px;font-size:13px;line-height:1.7;overflow-y:auto"></div></div>'+
+      '</div>',
+
+    words:'<div class="m-ttl">Word Counter</div><div class="m-sub">Instant word and character statistics</div>'+
+      '<textarea class="inp" id="wci" rows="8" placeholder="Type or paste your text here..." oninput="countW()"></textarea>'+
+      '<div class="stats">'+
+        '<div class="sc"><div class="sv" id="ww">0</div><div class="sl">Words</div></div>'+
+        '<div class="sc"><div class="sv" id="wc">0</div><div class="sl">Chars</div></div>'+
+        '<div class="sc"><div class="sv" id="ws">0</div><div class="sl">Sentences</div></div>'+
+        '<div class="sc"><div class="sv" id="wr">0m</div><div class="sl">Read Time</div></div>'+
+      '</div>',
+
+    age:'<div class="m-ttl">Age Calculator</div><div class="m-sub">Your exact age down to the day</div>'+
+      '<label class="lbl">Date of Birth</label><input class="inp" type="date" id="adob" onchange="calcAge()">'+
+      '<div id="ar"></div>',
+
+    url:'<div class="m-ttl">URL Shortener</div><div class="m-sub">Local short links — stored in your browser</div>'+
+      '<label class="lbl">Long URL</label><input class="inp" id="ul" placeholder="https://very-long-website-url.com/with/lots/of/stuff">'+
+      '<label class="lbl">Custom name (optional)</label><input class="inp" id="uc" placeholder="my-link">'+
+      '<button class="btn" onclick="shortenURL()">Shorten</button>'+
+      '<div id="ures"></div><div id="ulist" style="margin-top:16px"></div>',
+
+    typing:'<div class="m-ttl">Typing Speed Test</div><div class="m-sub">Measure your WPM and accuracy</div>'+
+      '<div class="stats">'+
+        '<div class="sc"><div class="sv" id="twpm">0</div><div class="sl">WPM</div></div>'+
+        '<div class="sc"><div class="sv" id="tacc">100%</div><div class="sl">Accuracy</div></div>'+
+        '<div class="sc"><div class="sv" id="ttime">60</div><div class="sl">Sec Left</div></div>'+
+      '</div>'+
+      '<div class="tdisp" id="tdisp"></div>'+
+      '<input class="inp" id="tinp" placeholder="Start typing here..." oninput="checkType()" autocomplete="off" autocorrect="off" spellcheck="false" style="font-size:14px">'+
+      '<div style="display:flex;gap:9px;margin-top:9px"><button class="btn" onclick="startTyping()">New Test</button><button class="btn o" onclick="startTyping()">Reset</button></div>',
+
+    picker:'<div class="m-ttl">Name Picker</div><div class="m-sub">Random pick or team splitter</div>'+
+      '<label class="lbl">Names — one per line</label>'+
+      '<textarea class="inp" id="pni" rows="6" placeholder="Alice\nBob\nCharlie\nDiana\nEve\nFrank"></textarea>'+
+      '<div class="r2">'+
+        '<div><label class="lbl">Number of Teams</label><input class="inp" id="pnt" type="number" value="1" min="1"></div>'+
+        '<div style="display:flex;align-items:flex-end"><button class="btn" style="width:100%" onclick="pickNames()">Pick!</button></div>'+
+      '</div>'+
+      '<div id="pres"></div>',
+
+    dice:'<div class="m-ttl">Coin and Dice 3D</div><div class="m-sub">Animated 3D coin flip and dice roll</div>'+
+      '<div style="display:flex;gap:9px;margin-bottom:13px">'+
+        '<button class="btn" onclick="flipCoin()">Flip Coin</button>'+
+        '<button class="btn o" onclick="rollDice()">Roll Dice</button>'+
+      '</div>'+
+      '<canvas class="c3d" id="dc" height="195"></canvas>'+
+      '<div class="big" id="dres" style="display:none;margin-top:12px"></div>',
+
+    bmi:'<div class="m-ttl">BMI Calculator</div><div class="m-sub">Body Mass Index with health categories</div>'+
+      '<div class="r2">'+
+        '<div><label class="lbl">Weight (kg)</label><input class="inp" id="bw" type="number" placeholder="70" oninput="calcBMI()"></div>'+
+        '<div><label class="lbl">Height (cm)</label><input class="inp" id="bh" type="number" placeholder="175" oninput="calcBMI()"></div>'+
+      '</div><div id="br"></div>',
+
+    emi:'<div class="m-ttl">Loan EMI Calculator</div><div class="m-sub">Monthly payments and interest breakdown</div>'+
+      '<div class="r2">'+
+        '<div><label class="lbl">Loan Amount</label><input class="inp" id="ea" type="number" placeholder="500000" oninput="calcEMI()"></div>'+
+        '<div><label class="lbl">Interest Rate % / year</label><input class="inp" id="er" type="number" placeholder="8.5" step="0.1" oninput="calcEMI()"></div>'+
+      '</div>'+
+      '<label class="lbl">Tenure: <span id="etl">60 months</span></label>'+
+      '<input type="range" min="6" max="360" value="60" id="et" oninput="etUpdate();calcEMI()">'+
+      '<div id="er2"></div>',
+  };
+  return h[id]||'';
+}
+
+// ── TOOL LOGIC ──
+
+function genPwd(){
+  var base=(document.getElementById('pb').value||'User').replace(/\s/g,'');
+  var num=document.getElementById('pn').value||'7';
+  var sym=document.getElementById('ps').value;
+  var len=parseInt(document.getElementById('pl').value);
+  var chars='ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+  var pwd=base.charAt(0).toUpperCase()+base.slice(1,3)+sym+num;
+  while(pwd.length<len)pwd+=chars[Math.floor(Math.random()*chars.length)];
+  pwd=pwd.slice(0,len).split('').sort(function(){return Math.random()-.5;}).join('');
+  document.getElementById('pt').textContent=pwd;
+  document.getElementById('pr').style.display='block';
+  var s=Math.min(100,Math.round(len/32*100));
+  document.getElementById('psb').style.width=s+'%';
+  document.getElementById('psl').textContent=s>75?'Very Strong — great choice':s>50?'Strong':'Medium — try longer';
+}
+
+function orgTabs(){
+  var lines=document.getElementById('ti').value.trim().split('\n').filter(function(l){return l.trim();});
+  if(!lines.length)return;
+  var cats={Social:[],Work:[],Entertainment:[],Shopping:[],Tech:[],Learning:[],Other:[]};
+  lines.forEach(function(l){
+    var lo=l.toLowerCase();
+    if(/instagram|twitter|facebook|whatsapp|reddit|discord|linkedin|tiktok/.test(lo))cats.Social.push(l);
+    else if(/docs|sheets|slack|notion|mail|gmail|drive|meet|zoom|figma|jira|office/.test(lo))cats.Work.push(l);
+    else if(/youtube|netflix|spotify|music|video|movie|twitch|anime|prime/.test(lo))cats.Entertainment.push(l);
+    else if(/amazon|flipkart|cart|buy|shop|myntra|ebay|meesho/.test(lo))cats.Shopping.push(l);
+    else if(/github|stackoverflow|npm|docs|api|dev|code|mdn|vercel/.test(lo))cats.Tech.push(l);
+    else if(/course|learn|tutorial|wiki|article|medium|blog|udemy|khan/.test(lo))cats.Learning.push(l);
+    else cats.Other.push(l);
+  });
+  var html='<div style="margin-top:14px">';
+  Object.keys(cats).forEach(function(cat){
+    if(!cats[cat].length)return;
+    html+='<div style="margin-bottom:12px"><div style="font-weight:700;margin-bottom:7px;color:var(--a);font-size:13px">'+cat+' ('+cats[cat].length+')</div>';
+    cats[cat].forEach(function(item){html+='<div style="padding:7px 11px;background:var(--bg3);border-radius:7px;margin-bottom:4px;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+item+'</div>';});
+    html+='</div>';
+  });
+  html+='<div style="padding:10px 12px;background:rgba(61,232,122,0.08);border-radius:8px;font-size:12px;color:var(--a3)">Organised '+lines.length+' tabs into '+Object.values(cats).filter(function(v){return v.length;}).length+' categories</div></div>';
+  document.getElementById('tr').innerHTML=html;
+}
+
+function calcSplit(){
+  var tot=parseFloat(document.getElementById('stot')&&document.getElementById('stot').value)||0;
+  var ppl=Math.max(1,parseInt(document.getElementById('sppl')&&document.getElementById('sppl').value)||1);
+  var tax=parseFloat(document.getElementById('stax')&&document.getElementById('stax').value)||0;
+  var tip=parseFloat(document.getElementById('stip')&&document.getElementById('stip').value)||0;
+  var sr=document.getElementById('sr');if(!sr)return;
+  if(!tot){sr.innerHTML='';return;}
+  var wt=tot*(1+tax/100),wtp=wt*(1+tip/100),pp=wtp/ppl;
+  sr.innerHTML='<div class="stats">'+
+    '<div class="sc"><div class="sv">'+tot.toFixed(0)+'</div><div class="sl">Bill</div></div>'+
+    '<div class="sc"><div class="sv">'+(wt-tot).toFixed(0)+'</div><div class="sl">Tax</div></div>'+
+    '<div class="sc"><div class="sv">'+(wtp-wt).toFixed(0)+'</div><div class="sl">Tip</div></div>'+
+    '<div class="sc"><div class="sv" style="color:var(--a3)">'+pp.toFixed(0)+'</div><div class="sl">Each</div></div></div>'+
+    '<div class="big">'+pp.toFixed(2)+' each</div>';
+}
+
+var offData={
+  productive:{15:['Write a to-do list for the week','Clear and organise your desk','Do 15 minutes of stretching','Write down 3 goals for today'],60:['Read 20 pages of a book','Plan your entire week on paper','Do a full 45-minute workout','Organise your downloads folder on paper'],180:['Deep clean your room or workspace','Start a personal journal','Cook a new recipe from memory','Sketch out a project or business idea'],480:['Build something with your hands','Read an entire short book','Write a detailed goal breakdown','Learn something new from a physical book'],1440:['Complete a big DIY project you have delayed','Read 2 to 3 books back to back','Build a full month habit tracker on paper','Do a complete digital detox reflection journal']},
+  relaxed:{15:['Make tea and drink it slowly with no phone','Stare out the window intentionally','Doodle whatever comes to mind','Close your eyes and breathe for 5 minutes'],60:['Take a long hot shower or bath','Do gentle yoga or stretching','Listen to downloaded music with eyes closed','Free write in a journal without stopping'],180:['Take a slow walk through your neighbourhood','Nap without guilt for 90 minutes','Cook a slow and relaxed meal','Reread your favourite book or chapters'],480:['Spend the afternoon in nature or a park','Do absolutely nothing — practise stillness','Meditate in sessions throughout the day','Write letters to friends to send later'],1440:['A full offline day outdoors','Complete art therapy — draw, paint, sculpt','Visit family or old friends with no agenda','Sleep in and rest without any schedule']},
+  social:{15:['Call a family member you miss','Text an old friend just to check in','Write a short thank-you note to someone'],60:['Play a board game with people nearby','Cook something together with family','Have a real phone-free conversation'],180:['Visit someone unannounced with snacks','Host a spontaneous hangout at home','Play outdoor cricket, badminton, or frisbee'],480:['Organise a neighbourhood or group picnic','Host a full potluck dinner together','Family movie marathon with homemade popcorn'],1440:['Go on a group day trip somewhere nearby','Volunteer together as a group locally','All-day offline hang — games, food, stories']},
+  creative:{15:['Sketch whatever object is right in front of you','Write a haiku about where you are right now','Hum a melody and try to remember it'],60:['Write a short story from a random prompt','Draw a 4-panel comic strip','Build something small from paper'],180:['Write a short film script with 3 characters','Watercolour or sketch for 3 hours straight','Try to compose a song on any instrument'],480:['Start a big creative project you keep delaying','Build a handmade scrapbook from memory','Write a full chapter of a story you have imagined'],1440:['Create a hand-made zine from scratch','Build a detailed diorama or physical model','Write and hand-illustrate a short storybook']},
+  bored:{15:['Count every blue object in the room','Try to recall every teacher name you have ever had','Balance increasingly random objects on each other'],60:['Memorise a poem or famous speech','Learn to shuffle cards like a card shark','Beat your personal record for push-ups or sit-ups'],180:['Learn to solve a Rubiks cube with a guide you write yourself','Write a fake but believable Wikipedia article','Invent complete rules for a new board game'],480:['Build the biggest blanket fort you can','Cook something you have literally never tried before','Plan your dream trip in extreme paper detail'],1440:['Give yourself 20 random offline mini challenges','Build the most creative thing possible from household junk','Write your own autobiography from birth to today']}
+};
+function showOffline(){
+  var t=document.getElementById('ot').value,m=document.getElementById('om').value;
+  if(!t||!m)return;
+  var acts=(offData[m]&&offData[m][parseInt(t)])||['Go for a walk','Read a physical book','Write in a journal','Sit outside and observe'];
+  var html='<div style="margin-top:12px">';
+  acts.forEach(function(a,i){
+    html+='<div class="fu" style="padding:10px 13px;background:var(--bg3);border-radius:8px;margin-bottom:7px;font-size:13px;display:flex;gap:10px;align-items:flex-start;animation-delay:'+(i*.07)+'s">'+
+      '<span style="min-width:24px;height:24px;border-radius:50%;background:rgba(108,99,255,0.2);color:var(--a);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;margin-top:1px">'+(i+1)+'</span>'+a+'</div>';
+  });
+  html+='</div>';
+  document.getElementById('or').innerHTML=html;
+}
+
+var convData={
+  length:{u:['Meter','Kilometer','Mile','Foot','Inch','Centimeter','Yard'],f:[1,1000,1609.34,.3048,.0254,.01,.9144]},
+  weight:{u:['Kilogram','Gram','Pound','Ounce','Metric Ton'],f:[1,.001,.453592,.0283495,1000]},
+  temp:{u:['Celsius','Fahrenheit','Kelvin'],f:null},
+  speed:{u:['m/s','km/h','mph','Knot'],f:[1,.277778,.44704,.514444]},
+  area:{u:['Sq Meter','Sq Kilometer','Sq Mile','Acre','Hectare'],f:[1,1e6,2589988,4046.86,10000]},
+  data:{u:['Byte','Kilobyte','Megabyte','Gigabyte','Terabyte'],f:[1,1024,1048576,1073741824,1099511627776]},
+};
+function initConv(){
+  var el=document.getElementById('ct');if(!el)return;
+  var type=el.value,d=convData[type];
+  ['cf','cto'].forEach(function(id,i){
+    var s=document.getElementById(id);if(!s)return;
+    s.innerHTML=d.u.map(function(u,j){return'<option value="'+j+'">'+u+'</option>';}).join('');
+    if(i===1)s.value=1;
+  });
+  doConv();
+}
+function doConv(){
+  var type=document.getElementById('ct')&&document.getElementById('ct').value;
+  var val=parseFloat(document.getElementById('cv')&&document.getElementById('cv').value)||0;
+  var fi=parseInt(document.getElementById('cf')&&document.getElementById('cf').value)||0;
+  var ti=parseInt(document.getElementById('cto')&&document.getElementById('cto').value)||0;
+  var el=document.getElementById('cr');if(!el)return;
+  var res=0;
+  if(type==='temp'){
+    var fn=['C','F','K'][fi],tn=['C','F','K'][ti];
+    if(fn===tn)res=val;
+    else if(fn==='C'&&tn==='F')res=val*9/5+32;
+    else if(fn==='C'&&tn==='K')res=val+273.15;
+    else if(fn==='F'&&tn==='C')res=(val-32)*5/9;
+    else if(fn==='F'&&tn==='K')res=(val-32)*5/9+273.15;
+    else if(fn==='K'&&tn==='C')res=val-273.15;
+    else res=(val-273.15)*9/5+32;
+  } else {
+    var d=convData[type];res=(val*d.f[fi])/d.f[ti];
+  }
+  el.textContent=parseFloat(res.toFixed(8))+'';
+}
+
+function updColor(){
+  var pk=document.getElementById('cpk');if(!pk)return;
+  var hex=pk.value;
+  var hi=document.getElementById('chex');if(hi)hi.value=hex;
+  var pv=document.getElementById('cprev');if(pv)pv.style.background=hex;
+  var r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+  var h=toHSL(r,g,b);
+  var cc=document.getElementById('ccodes');
+  if(cc)cc.innerHTML=[['HEX',hex],['RGB','rgb('+r+','+g+','+b+')'],['HSL','hsl('+h[0]+','+h[1]+'%,'+h[2]+'%)'],['RGBA','rgba('+r+','+g+','+b+',1)']].map(function(x,i){
+    return '<div style="background:var(--bg3);border-radius:8px;padding:8px 11px;display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">'+
+      '<span style="font-size:10px;color:var(--text3)">'+x[0]+'</span>'+
+      '<span style="font-family:monospace;font-size:12px">'+x[1]+'</span>'+
+      '<button class="cpb" id="ccp'+i+'" onclick="cp(\''+x[1]+'\',\'ccp'+i+'\')">Copy</button></div>';
+  }).join('');
+  genPal(hex);
+}
+function hexInp(){var v=document.getElementById('chex').value;if(/^#[0-9a-f]{6}$/i.test(v)){document.getElementById('cpk').value=v;updColor();}}
+function rndColor(){document.getElementById('cpk').value='#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0');updColor();}
+function toHSL(r,g,b){r/=255;g/=255;b/=255;var max=Math.max(r,g,b),min=Math.min(r,g,b),h=0,s,l=(max+min)/2;if(max!==min){var d=max-min;s=l>.5?d/(2-max-min):d/(max+min);if(max===r)h=((g-b)/d+(g<b?6:0))/6;else if(max===g)h=((b-r)/d+2)/6;else h=((r-g)/d+4)/6;}else s=0;return[Math.round(h*360),Math.round((s||0)*100),Math.round(l*100)];}
+function genPal(base){
+  var hex=base||'#6c63ff';
+  var r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+  var sg=document.getElementById('swg');if(!sg)return;
+  var pal=[];
+  for(var i=0;i<10;i++){var f=i/9;var nr=Math.round(r+(255-r)*f*.45),ng=Math.round(g+(255-g)*f*.45),nb=Math.round(b+(255-b)*f*.45);pal.push('#'+nr.toString(16).padStart(2,'0')+ng.toString(16).padStart(2,'0')+nb.toString(16).padStart(2,'0'));}
+  sg.innerHTML=pal.map(function(c){return'<div><div class="sw" style="background:'+c+'" onclick="try{navigator.clipboard.writeText(\''+c+'\')}catch(e){}" title="'+c+'"></div><div class="sw-l">'+c+'</div></div>';}).join('');
+}
+
+function renderMD(){
+  var t=document.getElementById('mdi')&&document.getElementById('mdi').value||'';
+  var h=t
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/^### (.*)$/gm,'<h3 style="font-size:14px;margin:9px 0 4px;color:var(--text)">$1</h3>')
+    .replace(/^## (.*)$/gm,'<h2 style="font-size:18px;margin:13px 0 6px;color:var(--text)">$1</h2>')
+    .replace(/^# (.*)$/gm,'<h1 style="font-size:22px;margin:16px 0 8px;color:var(--text)">$1</h1>')
+    .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+    .replace(/\*(.*?)\*/g,'<em>$1</em>')
+    .replace(/`(.*?)`/g,'<code style="background:var(--bg);padding:1px 5px;border-radius:3px;font-family:monospace;font-size:12px">$1</code>')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2" style="color:var(--a)" target="_blank">$1</a>')
+    .replace(/^- (.*)$/gm,'<li style="margin-left:16px;margin-bottom:2px">$1</li>')
+    .replace(/\n/g,'<br>');
+  var p=document.getElementById('mdp');if(p)p.innerHTML=h;
+}
+
+function countW(){
+  var t=document.getElementById('wci')&&document.getElementById('wci').value||'';
+  var w=t.trim()?t.trim().split(/\s+/).length:0;
+  var s=t.split(/[.!?]+/).filter(function(x){return x.trim();}).length;
+  var rd=Math.ceil(w/200)||0;
+  var ids=['ww','wc','ws','wr'],vals=[w,t.length,s,rd+'m'];
+  ids.forEach(function(id,i){var el=document.getElementById(id);if(el)el.textContent=vals[i];});
+}
+
+function calcAge(){
+  var dob=new Date(document.getElementById('adob').value);
+  if(isNaN(dob.getTime()))return;
+  var now=new Date();
+  var days=Math.floor((now-dob)/86400000);
+  var y=Math.floor(days/365.25),m=Math.floor((days%365.25)/30.44),d=Math.floor((days%365.25)%30.44);
+  var nb=new Date(dob);nb.setFullYear(now.getFullYear());if(nb<=now)nb.setFullYear(now.getFullYear()+1);
+  var dtb=Math.ceil((nb-now)/86400000);
+  document.getElementById('ar').innerHTML=
+    '<div class="stats">'+
+      '<div class="sc"><div class="sv">'+y+'</div><div class="sl">Years</div></div>'+
+      '<div class="sc"><div class="sv">'+m+'</div><div class="sl">Months</div></div>'+
+      '<div class="sc"><div class="sv">'+d+'</div><div class="sl">Days</div></div>'+
+      '<div class="sc"><div class="sv">'+days.toLocaleString()+'</div><div class="sl">Days Lived</div></div>'+
+    '</div>'+
+    '<div class="res" style="text-align:center">'+
+      '<div style="font-size:18px;font-weight:700;color:var(--a3);margin-bottom:5px">Birthday in '+dtb+' days</div>'+
+      '<div style="color:var(--text2);font-size:12px">You have lived '+(days*24).toLocaleString()+' hours — keep going!</div>'+
+    '</div>';
+}
+
+var savedURLs={};
+function shortenURL(){
+  var long=document.getElementById('ul')&&document.getElementById('ul').value.trim();
+  var custom=document.getElementById('uc')&&document.getElementById('uc').value.trim();
+  if(!long)return;
+  var key=custom||'tu'+Math.random().toString(36).slice(2,6);
+  savedURLs[key]=long;
+  document.getElementById('ures').innerHTML=
+    '<div class="res" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">'+
+      '<span style="font-family:monospace;color:var(--a)">tenseuse.local/'+key+'</span>'+
+      '<button class="cpb" id="ucp" onclick="cp(\''+long+'\',\'ucp\')">Copy original</button>'+
+    '</div>';
+  renderURLs();
+}
+function renderURLs(){
+  var el=document.getElementById('ulist');if(!el)return;
+  var keys=Object.keys(savedURLs);
+  if(!keys.length)return;
+  el.innerHTML='<div class="lbl" style="margin-bottom:7px">Saved Links ('+keys.length+')</div>'+
+    keys.map(function(k){
+      return '<div style="background:var(--bg3);border-radius:7px;padding:8px 11px;margin-bottom:5px;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">'+
+        '<span style="color:var(--a);font-family:monospace">/'+k+'</span>'+
+        '<span style="color:var(--text2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px">'+savedURLs[k]+'</span>'+
+        '<button class="cpb" style="padding:3px 8px" onclick="try{navigator.clipboard.writeText(\''+savedURLs[k]+'\')}catch(e){}">Copy</button>'+
+      '</div>';
+    }).join('');
+}
+
+var tTxt='',tTimer=null,tLeft=60,tGo=false;
+var tSents=[
+  'The quick brown fox jumps over the lazy dog near the riverbank at sunset.',
+  'Learning to type faster requires practice every single day without exception.',
+  'Technology has completely changed how humans communicate and work together.',
+  'A journey of a thousand miles begins with a single confident step forward.',
+  'The best way to predict your future is to build it with your own hands today.',
+];
+function startTyping(){
+  tTxt=tSents[Math.floor(Math.random()*tSents.length)];
+  tLeft=60;tGo=false;clearInterval(tTimer);
+  var inp=document.getElementById('tinp');if(inp){inp.value='';inp.disabled=false;}
+  drawTyping('');
+  ['twpm','tacc','ttime'].forEach(function(id,i){var el=document.getElementById(id);if(el)el.textContent=['0','100%','60'][i];});
+  if(inp)setTimeout(function(){inp.focus();},100);
+}
+function drawTyping(typed){
+  var el=document.getElementById('tdisp');if(!el)return;
+  var h='';
+  for(var i=0;i<tTxt.length;i++){
+    var ch=tTxt[i]==='<'?'&lt;':tTxt[i]==='>'?'&gt;':tTxt[i]==='&'?'&amp;':tTxt[i];
+    if(i<typed.length)h+='<span class="'+(typed[i]===tTxt[i]?'ok':'err')+'">'+ch+'</span>';
+    else if(i===typed.length)h+='<span class="cur">'+ch+'</span>';
+    else h+='<span class="dim">'+ch+'</span>';
+  }
+  el.innerHTML=h;
+}
+function checkType(){
+  var inp=document.getElementById('tinp');if(!inp)return;
+  var typed=inp.value;
+  if(!tGo&&typed.length===1){
+    tGo=true;
+    tTimer=setInterval(function(){
+      tLeft--;
+      var te=document.getElementById('ttime');if(te)te.textContent=tLeft;
+      if(tLeft<=0){clearInterval(tTimer);var ti=document.getElementById('tinp');if(ti)ti.disabled=true;}
+    },1000);
+  }
+  drawTyping(typed);
+  var ok=0;for(var i=0;i<typed.length;i++)if(typed[i]===tTxt[i])ok++;
+  var elapsed=Math.max(1,60-tLeft);
+  var wpm=Math.round((typed.length/5)/(elapsed/60));
+  var acc=typed.length?Math.round(ok/typed.length*100):100;
+  var w=document.getElementById('twpm');if(w)w.textContent=wpm;
+  var a=document.getElementById('tacc');if(a)a.textContent=acc+'%';
+}
+
+function pickNames(){
+  var raw=document.getElementById('pni')&&document.getElementById('pni').value;
+  var names=raw?raw.trim().split('\n').filter(function(n){return n.trim();}):[]; 
+  var teams=Math.max(1,parseInt(document.getElementById('pnt')&&document.getElementById('pnt').value)||1);
+  var el=document.getElementById('pres');if(!el||!names.length)return;
+  var sh=names.slice().sort(function(){return Math.random()-.5;});
+  if(teams===1){
+    el.innerHTML='<div class="big pop">'+sh[0]+'</div>';
+  } else {
+    var gs=Array.from({length:teams},function(_,i){return sh.filter(function(_2,j){return j%teams===i;});});
+    el.innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-top:13px">'+
+      gs.map(function(g,i){
+        return '<div style="background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:12px">'+
+          '<div style="font-weight:700;color:var(--a);margin-bottom:7px;font-size:11px">Team '+(i+1)+'</div>'+
+          g.map(function(n){return'<div style="padding:4px 0;border-bottom:1px solid var(--border);font-size:12px">'+n+'</div>';}).join('')+
+        '</div>';
+      }).join('')+'</div>';
+  }
+}
+
+function initDice(){
+  var cv=document.getElementById('dc');if(!cv)return;
+  cv.width=cv.offsetWidth||460;
+  var ctx=cv.getContext('2d');drawIdleDice(ctx,cv.width,cv.height);
+}
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.arcTo(x+w,y,x+w,y+r,r);ctx.lineTo(x+w,y+h-r);ctx.arcTo(x+w,y+h,x+w-r,y+h,r);ctx.lineTo(x+r,y+h);ctx.arcTo(x,y+h,x,y+h-r,r);ctx.lineTo(x,y+r);ctx.arcTo(x,y,x+r,y,r);ctx.closePath();}
+function drawIdleDice(ctx,W,H){
+  ctx.clearRect(0,0,W,H);
+  var cx=W/2,cy=H/2,s=54,ox=17,oy=-17;
+  ctx.fillStyle='rgba(108,99,255,0.82)';ctx.strokeStyle='rgba(160,150,255,1)';ctx.lineWidth=1.5;
+  roundRect(ctx,cx-s,cy-s,s*2,s*2,8);ctx.fill();ctx.stroke();
+  ctx.fillStyle='rgba(108,99,255,0.42)';
+  ctx.beginPath();ctx.moveTo(cx-s,cy-s);ctx.lineTo(cx-s+ox,cy-s+oy);ctx.lineTo(cx+s+ox,cy-s+oy);ctx.lineTo(cx+s,cy-s);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle='rgba(108,99,255,0.28)';
+  ctx.beginPath();ctx.moveTo(cx+s,cy-s);ctx.lineTo(cx+s+ox,cy-s+oy);ctx.lineTo(cx+s+ox,cy+s+oy);ctx.lineTo(cx+s,cy+s);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle='white';
+  [[cx-20,cy-20],[cx+20,cy-20],[cx,cy],[cx-20,cy+20],[cx+20,cy+20]].forEach(function(d){ctx.beginPath();ctx.arc(d[0],d[1],4.5,0,Math.PI*2);ctx.fill();});
+}
+var diceGoing=false;
+function rollDice(){
+  if(diceGoing)return;diceGoing=true;
+  var cv=document.getElementById('dc');if(!cv)return;
+  cv.width=cv.offsetWidth||460;
+  var ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  var result=Math.ceil(Math.random()*6),frame=0,total=48;
+  var dr=document.getElementById('dres');if(dr)dr.style.display='none';
+  function anim(){
+    ctx.clearRect(0,0,W,H);
+    var p=frame/total,sc=1+.22*Math.sin(p*Math.PI),cx=W/2,cy=H/2,s=54,ox=17,oy=-17;
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(Math.sin(p*Math.PI*4)*.12);ctx.scale(sc,sc);ctx.translate(-cx,-cy);
+    ctx.fillStyle='rgba(108,99,255,0.85)';ctx.strokeStyle='rgba(180,170,255,1)';ctx.lineWidth=1.5;
+    roundRect(ctx,cx-s,cy-s,s*2,s*2,8);ctx.fill();ctx.stroke();
+    ctx.fillStyle='rgba(108,99,255,0.38)';
+    ctx.beginPath();ctx.moveTo(cx-s,cy-s);ctx.lineTo(cx-s+ox,cy-s+oy);ctx.lineTo(cx+s+ox,cy-s+oy);ctx.lineTo(cx+s,cy-s);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle='white';ctx.font='bold 30px Orbitron,monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(frame<total?Math.ceil(Math.random()*6):result,cx,cy);
+    if(++frame<=total)requestAnimationFrame(anim);
+    else{diceGoing=false;if(dr){dr.style.display='block';dr.textContent='Rolled: '+result;dr.classList.remove('pop');void dr.offsetWidth;dr.classList.add('pop');}}
+  }
+  anim();
+}
+function flipCoin(){
+  var cv=document.getElementById('dc');if(!cv)return;
+  cv.width=cv.offsetWidth||460;
+  var ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  var result=Math.random()>.5?'HEADS':'TAILS',frame=0,total=55;
+  var dr=document.getElementById('dres');if(dr)dr.style.display='none';
+  function anim(){
+    ctx.clearRect(0,0,W,H);
+    var p=frame/total,scX=Math.abs(Math.cos(p*Math.PI*3)),isH=Math.floor(p*6)%2===0;
+    var cx=W/2,cy=H/2,r=66;
+    ctx.save();ctx.translate(cx,cy);ctx.scale(scX,1+.04*Math.sin(p*Math.PI));
+    ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);
+    ctx.fillStyle=isH?'rgba(247,200,72,0.92)':'rgba(180,180,220,0.9)';ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,0.28)';ctx.lineWidth=3;ctx.stroke();
+    if(scX>.1){ctx.fillStyle='rgba(0,0,0,0.55)';ctx.font='bold 19px Orbitron,monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(isH?'H':'T',0,0);}
+    ctx.restore();
+    if(++frame<=total)requestAnimationFrame(anim);
+    else if(dr){dr.style.display='block';dr.textContent=result;dr.classList.remove('pop');void dr.offsetWidth;dr.classList.add('pop');}
+  }
+  anim();
+}
+
+function calcBMI(){
+  var w=parseFloat(document.getElementById('bw')&&document.getElementById('bw').value);
+  var h=parseFloat(document.getElementById('bh')&&document.getElementById('bh').value)/100;
+  var el=document.getElementById('br');if(!el||!w||!h||h<=0)return;
+  var bmi=w/(h*h),cat,col;
+  if(bmi<18.5){cat='Underweight';col='#00c6ff';}
+  else if(bmi<25){cat='Normal';col='#3de87a';}
+  else if(bmi<30){cat='Overweight';col='#f7c848';}
+  else{cat='Obese';col='#ff6080';}
+  var pct=Math.min(100,Math.max(0,(bmi-14)/26*100));
+  el.innerHTML=
+    '<div class="big" style="color:'+col+'">'+bmi.toFixed(1)+' — '+cat+'</div>'+
+    '<div class="prog"><div class="pf" style="width:'+pct+'%;background:'+col+'"></div></div>'+
+    '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:11px;text-align:center;font-size:11px">'+
+    [['Under 18.5','Under','#00c6ff'],['18.5 to 25','Normal','#3de87a'],['25 to 30','Over','#f7c848'],['Over 30','Obese','#ff6080']].map(function(x){
+      return '<div style="padding:6px 4px;background:'+x[2]+'18;border-radius:6px;border:1px solid '+x[2]+'30"><div style="color:'+x[2]+';font-weight:700;font-size:10px">'+x[0]+'</div><div style="color:var(--text3)">'+x[1]+'</div></div>';
+    }).join('')+'</div>';
+}
+
+function etUpdate(){
+  var n=document.getElementById('et')&&parseInt(document.getElementById('et').value);
+  var el=document.getElementById('etl');if(el&&n)el.textContent=n+' months ('+Math.round(n/12*10)/10+' yrs)';
+}
+function calcEMI(){
+  var p=parseFloat(document.getElementById('ea')&&document.getElementById('ea').value);
+  var rate=parseFloat(document.getElementById('er')&&document.getElementById('er').value);
+  var n=parseInt(document.getElementById('et')&&document.getElementById('et').value);
+  var el=document.getElementById('er2');if(!el||!p||!rate||!n)return;
+  var r=rate/12/100;
+  var emi=p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+  var total=emi*n,interest=total-p,pct=Math.round(p/total*100);
+  el.innerHTML=
+    '<div class="big">'+Math.round(emi).toLocaleString()+' / month</div>'+
+    '<div class="stats">'+
+      '<div class="sc"><div class="sv" style="font-size:14px">'+Math.round(p).toLocaleString()+'</div><div class="sl">Principal</div></div>'+
+      '<div class="sc"><div class="sv" style="font-size:14px;color:var(--a2)">'+Math.round(interest).toLocaleString()+'</div><div class="sl">Interest</div></div>'+
+      '<div class="sc"><div class="sv" style="font-size:14px;color:var(--a3)">'+Math.round(total).toLocaleString()+'</div><div class="sl">Total Pay</div></div>'+
+    '</div>'+
+    '<div class="prog"><div class="pf" style="width:'+pct+'%"></div></div>'+
+    '<div style="font-size:11px;color:var(--text3);margin-top:4px">'+pct+'% principal &nbsp;·&nbsp; '+(100-pct)+'% interest</div>';
+}
+</script>
+</body>
+</html>
